@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Way to CA</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-primary: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 60px; /* Space for sticky footer */
+        }
+
+        /* PERSISTENT HEADER */
+        header {
+            background: linear-gradient(135deg, #00c6ff, #0072ff, #7e57c2, #ff4081);
+            background-size: 300% 300%;
+            animation: luminousGradient 6s ease infinite;
+            text-align: center;
+            padding: 18px 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        @keyframes luminousGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        /* PERSISTENT HORIZONTAL NAVBAR */
+        nav {
+            background-color: #1e293b;
+            border-bottom: 2px solid #334155;
+            display: flex;
+            justify-content: space-around;
+            overflow-x: auto;
+            position: sticky;
+            top: 65px;
+            z-index: 999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav button.active {
+            color: #00c6ff;
+            border-bottom-color: #00c6ff;
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        /* MAIN CONTAINER & VIEWS */
+        main {
+            flex: 1;
+            padding: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* DASHBOARD SECTION */
+        .user-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #334155;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .user-info h3 { font-size: 1.1rem; color: #fff; }
+        .user-info p { font-size: 0.85rem; color: var(--text-muted); }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .metric-box {
+            background: var(--bg-card);
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+
+        .metric-box h4 { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
+        .metric-box p { font-size: 1.4rem; font-weight: bold; }
+
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid #334155;
+        }
+
+        .chart-card h3 {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: #38bdf8;
+            text-align: center;
+        }
+
+        /* CA GUIDELINES ROADMAP */
+        .roadmap-container {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .roadmap-step {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 20px;
+            border-left: 2px solid #00c6ff;
+        }
+
+        .roadmap-step::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #00c6ff;
+        }
+
+        .roadmap-step h3 { font-size: 1.05rem; color: #38bdf8; margin-bottom: 5px; }
+        .roadmap-step p, .roadmap-step ul { font-size: 0.9rem; color: #cbd5e1; line-height: 1.5; }
+        .roadmap-step ul { list-style-type: disc; margin-left: 18px; margin-top: 5px; }
+
+        /* PRC LEVEL - 3D MULTI-COLOR BACKGROUND & FLOATING CALCULATORS */
+        #prc-level {
+            position: relative;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
+            border-radius: 16px;
+            padding: 20px 15px;
+            overflow: hidden;
+            border: 1px solid #4338ca;
+        }
+
+        .floating-calc {
+            position: absolute;
+            font-size: 2.2rem;
+            opacity: 0.15;
+            user-select: none;
+            pointer-events: none;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(15deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .prc-sub-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .prc-btn {
+            background: linear-gradient(135deg, #ec4899, #8b5cf6);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        }
+
+        /* MCQS INTERFACE */
+        .chapter-title {
+            font-size: 1.2rem;
+            color: #f43f5e;
+            margin: 18px 0 12px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .mcq-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .mcq-card p.question {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .options-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-btn {
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #e2e8f0;
+            padding: 10px 12px;
+            border-radius: 6px;
+            text-align: left;
+            width: 100%;
+            cursor: pointer;
+            font-size: 0.88rem;
+            transition: background 0.2s;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background: #334155;
+        }
+
+        .option-btn.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: var(--accent-green) !important;
+            color: #34d399 !important;
+        }
+
+        .option-btn.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: var(--accent-red) !important;
+            color: #f87171 !important;
+        }
+
+        .explanation-box {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            background: #0f172a;
+            border-left: 3px solid #38bdf8;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            display: none;
+        }
+
+        /* PERSISTENT FOOTER */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #020617;
+            border-top: 1px solid #1e293b;
+            text-align: center;
+            padding: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            z-index: 1000;
+        }
+
+        /* MEDIA QUERIES FOR PC / DESKTOP VIEW */
+        @media (min-width: 768px) {
+            header h1 { font-size: 2.3rem; }
+            nav button { font-size: 1.05rem; padding: 14px 28px; }
+            .charts-container { grid-template-columns: 1fr 1fr; }
+            .metrics-grid { grid-template-columns: repeat(4, 1fr); }
+            main { padding: 25px; }
+            .mcq-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Way to CA</h1>
+    </header>
+
+    <nav>
+        <button class="nav-link active" onclick="switchTab('dashboard', this)">Dashboard</button>
+        <button class="nav-link" onclick="switchTab('guidelines', this)">CA Guidelines</button>
+        <button class="nav-link" onclick="switchTab('prc-level', this)">PRC Level</button>
+    </nav>
+
+    <main>
+        <section id="dashboard" class="view-section active">
+            <div class="user-card">
+                <div class="user-avatar">AR</div>
+                <div class="user-info">
+                    <h3>Welcome Back, Student</h3>
+                    <p>ICAP PRC Aspirant | Session 2026</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <h4>Total Attempted</h4>
+                    <p id="stat-attempted" style="color: var(--accent-blue);">0</p>
+                </div>
+                <div class="metric-box">
+                    <h4>Correct</h4>
+                    <p id="stat-correct" style="color: var(--accent-green);">0</p>
+                </div>
+                <div class="metric-box">
+                    <h4>Wrong</h4>
+                    <p id="stat-wrong" style="color: var(--accent-red);">0</p>
+                </div>
+                <div class="metric-box">
+                    <h4>Unattempted</h4>
+                    <p id="stat-unattempted" style="color: var(--accent-purple);">120</p>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-card">
+                    <h3>Accuracy Breakdown (Circular Chart)</h3>
+                    <canvas id="accuracyChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Chapter Performance (Bar Chart)</h3>
+                    <canvas id="chapterChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="guidelines" class="view-section">
+            <div class="roadmap-container">
+                <h2 style="color: #fff; margin-bottom: 15px; font-size: 1.3rem; text-align: center;">🇵🇰 CA Pakistan — Step-by-Step Pathway (ICAP 2025/2026 Scheme)</h2>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 20px; text-align: center;">
+                    Follow ICAP’s Education & Training Scheme. Pathway varies depending on your entry qualification.
+                </p>
+
+                <div class="roadmap-step">
+                    <h3>1️⃣ Intermediate / A-Levels</h3>
+                    <p>• <strong>60% or above:</strong> Direct registration allowed.<br>• <strong>50%–59%:</strong> Required to clear the Qualifying Assessment Test (QAT) first.</p>
+                </div>
+
+                <div class="roadmap-step">
+                    <h3>2️⃣ QAT — Qualifying Assessment Test (If Required)</h3>
+                    <p>Covered Subjects:</p>
+                    <ul>
+                        <li>English Language</li>
+                        <li>Mathematics</li>
+                        <li>Analytical Reasoning</li>
+                    </ul>
+                </div>
+
+                <div class="roadmap-step">
+                    <h3>3️⃣ PRC — Pre-Requisite Competencies</h3>
+                    <p>3 Mandatory Core Modules:</p>
+                    <ul>
+                        <li>Fundamentals of Accounting</li>
+                        <li>Quantitative Analysis for Business</li>
+                        <li>Business & Economic Insights</li>
+                    </ul>
+                </div>
+
+                <div class="roadmap-step">
+                    <h3>4️⃣ CAF — Certificate in Accounting & Finance</h3>
+                    <p>8 Specialized Papers:</p>
+                    <ul>
+                        <li>1. Financial Accounting & Reporting</li>
+                        <li>2. Taxation Principles & Compliance</li>
+                        <li>3. Data, Systems & Risks</li>
+                        <li>4. Business Law Dynamics</li>
+                        <li>5. Management Accounting</li>
+                        <li>6. Corporate Reporting</li>
+                        <li>7. Business Insights & Analysis</li>
+                        <li>8. Audit & Assurance Essentials</li>
+                    </ul>
+                </div>
+
+                <div class="roadmap-step">
+                    <h3>5️⃣ Hands-on Courses</h3>
+                    <p>Practical & Professional Skill Units:</p>
+                    <ul>
+                        <li>Presentation & Personal Effectiveness</li>
+                        <li>MS Office for Business</li>
+                        <li>English Communication Skills</li>
+                    </ul>
+                </div>
+
+                <div class="roadmap-step">
+                    <h3>6️⃣ Training / Articleship 💼</h3>
+                    <p>Join an ICAP-approved Training Organization to gain mandatory hands-on practical experience while continuing higher-level studies.</p>
+                </div>
+
+                <div class="roadmap-step">
+                    <h3>7️⃣ CFAP — Certified Finance & Accounting Professional</h3>
+                    <p>6 Advanced Strategic Areas:</p>
+                    <ul>
+                        <li>Advanced Corporate Reporting</li>
+                        <li>Corporate Laws & Governance</li>
+                        <li>Sustainability Reporting & Assurance</li>
+                        <li>Strategic Business Finance</li>
+                        <li>Tax Practices & Planning</li>
+                        <li>Audit, Assurance & Data</li>
+                    </ul>
+                </div>
+
+                <div class="roadmap-step">
+                    <h3>8️⃣ Integrated Modules</h3>
+                    <ul>
+                        <li>AI & Data Analytics</li>
+                        <li>Governance & Ethics</li>
+                    </ul>
+                </div>
+
+                <div class="roadmap-step">
+                    <h3>9️⃣ Strategic Case Study</h3>
+                    <p>Complete the final comprehensive ICAP strategic case study examination.</p>
+                </div>
+
+                <div class="roadmap-step" style="border-left-color: #10b981;">
+                    <h3 style="color: #10b981;">🎓 10️⃣ Become a Chartered Accountant (CA)</h3>
+                    <p>Upon satisfying all examination, practical training, and ethics criteria, obtain ICAP membership and professional CA designation.</p>
+                </div>
+
+                <div style="background: #0f172a; padding: 12px; border-radius: 8px; font-size: 0.85rem; color: #94a3b8; border: 1px solid #334155; margin-top: 15px;">
+                    <strong>Note for Graduates & Holders of Other Qualifications:</strong> If you hold a 14/16-year degree, ACCA, CIMA, PIPFA, or ICMAP, your route may qualify for exemptions.
+                </div>
+            </div>
+        </section>
+
+        <section id="prc-level" class="view-section">
+            <div class="floating-calc" style="top: 10%; left: 10%;">🧮</div>
+            <div class="floating-calc" style="top: 40%; left: 80%;">📐</div>
+            <div class="floating-calc" style="top: 70%; left: 20%;">📊</div>
+            <div class="floating-calc" style="top: 85%; left: 75%;">🧮</div>
+
+            <div class="prc-sub-options">
+                <button class="prc-btn">Assignment Mode</button>
+                <button class="prc-btn" style="background: linear-gradient(135deg, #3b82f6, #10b981);">Dawood Shaheed Series</button>
+            </div>
+
+            <div id="mcq-container">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        Developer: Asad ur Rahman
+    </footer>
+
+    <script>
+        // MASTER MCQ DATASET (SEQUENTIALLY INDEXED 1 - 120)
+        const mcqData = [
+            // CHAPTER 1: ACCOUNTING FUNDAMENTALS (1-40)
+            { id: 1, chapter: 1, question: "1. A businessman purchased a vehicle for his private use by drawing cash from business. This transaction is related to which of the following concept?", options: ["a) Business entity concept", "b) Matching concept", "c) Consistency concept", "d) Prudence concept"], correct: 0, exp: "Business entity concept separates the business owner from the business itself. Drawings reflect personal use." },
+            { id: 2, chapter: 1, question: "2. International Financial Reporting Standards (IFRS) are issued by:", options: ["a) International Accounting Standard Board (IASB)", "b) Generally Accepted Accounting Principles Board (GAAP)", "c) International Accounting Standards Committee", "d) Financial Accounting Standards Board"], correct: 0, exp: "IASB is the independent body that sets and issues IFRS." },
+            { id: 3, chapter: 1, question: "3. IFRS means:", options: ["a) Internal Financial Reporting Standards", "b) International Final Reporting Standards", "c) Initial Finance Reporting Standards", "d) International Financial Reporting Standards"], correct: 3, exp: "IFRS stands for International Financial Reporting Standards." },
+            { id: 4, chapter: 1, question: "4. Started business without any investment is a business transaction?", options: ["a) True", "b) False"], correct: 1, exp: "A financial event transferring economic value is required to form a business transaction." },
+            { id: 5, chapter: 1, question: "5. The main sources of GAAPs in Pakistan are:", options: ["a) Company Act 2017", "b) IFRS", "c) Both a and b", "d) None of these"], correct: 2, exp: "Financial reporting in Pakistan is governed by both the Companies Act 2017 and IFRS." },
+            { id: 6, chapter: 1, question: "6. 30% of the total assets of Akbar Merchant have been financed by Liabilities. The total liabilities of the business are Rs. 600,000. What is the amount of owners’ equity?", options: ["a) Rs. 1,800,000", "b) Rs. 2,000,000", "c) Rs. 2,600,000", "d) Rs. 1,400,000"], correct: 3, exp: "Total Assets = Liabilities / 0.30 = 600,000 / 0.30 = 2,000,000. Equity = Assets - Liabilities = 2,000,000 - 600,000 = Rs. 1,400,000." },
+            { id: 7, chapter: 1, question: "7. At year end 31 December 2022, capital of a business was Rs. 40,000. During the year assets increased by Rs. 20,000 and liabilities increased by Rs. 10,000. You are required to determine the capital of the business at the start of year i.e. 1 January 2022.", options: ["a) Rs. 30,000", "b) Rs. 70,000", "c) Rs. 10,000", "d) Rs. 60,000"], correct: 0, exp: "Net change in Equity = Increase in Assets - Increase in Liabilities = 20,000 - 10,000 = 10,000 increase. Opening Capital = 40,000 - 10,000 = Rs. 30,000." },
+            { id: 8, chapter: 1, question: "8. Which of the following is/are correct?\n1. Goods taken by owner from business reduce the equity.\n2. Expenses paid by business reduces the equity.", options: ["a) Only 1", "b) Only 2", "c) Both are correct", "d) None is correct"], correct: 2, exp: "Both drawings (goods taken) and operating expenses reduce equity." },
+            { id: 9, chapter: 1, question: "9. Which of the following is/are correct?\n1. Goods taken by owner from business reduce the equity.\n2. Personal Expenses of owner paid by business reduces the equity.", options: ["a) Only 1", "b) Only 2", "c) Both are correct", "d) None is correct"], correct: 2, exp: "Both items represent owner drawings, directly reducing overall equity." },
+            { id: 10, chapter: 1, question: "10. Definition of asset include:", options: ["a) Unearned revenue", "b) Benefit in future", "c) Something owed by business", "d) Accrued expenses"], correct: 1, exp: "An asset represents a resource controlled by the entity expecting future economic benefits." },
+            { id: 11, chapter: 1, question: "11. Which of the following about current liability is correct?", options: ["a) Something owed by the business to someone else.", "b) Someone who owes money to business for goods purchased on credit", "c) An amount that has to be paid in short term (within 1 year)"], correct: 2, exp: "Current liabilities are obligations due for settlement within 12 months." },
+            { id: 12, chapter: 1, question: "12. Total assets of a business will change as a result of:\n1. Credit Purchases\n2. Cash Purchases", options: ["a) Only 1 is correct", "b) Only 2 is correct", "c) Both are correct", "d) None is correct"], correct: 0, exp: "Credit purchase increases Inventory (Asset) and Payables (Liability). Cash purchase swaps Cash for Inventory leaving Total Assets unchanged." },
+            { id: 13, chapter: 1, question: "13. Equity will _____ as a result of decrease in assets or increase in liability.", options: ["a) Increase", "b) Decrease"], correct: 1, exp: "According to Accounting Equation (Equity = Assets - Liabilities), decreasing assets or increasing liabilities decreases equity." },
+            { id: 14, chapter: 1, question: "14. Which of the following is/are correct?\n1. The owner’s investment in business is a liability for the business.\n2. The withdrawal of cash by owner is expense according to business.", options: ["a) Both are correct", "b) None is correct", "c) Only 1", "d) Only 2"], correct: 2, exp: "Owner's investment is an internal liability under business entity concept. Withdrawals are capital reductions, not expenses." },
+            { id: 15, chapter: 1, question: "15. Which of these TWO transactions would cause immediate change in equity?", options: ["a) Delivery truck bought on credit", "b) Borrowing from bank @12%", "c) Repayment of loan from personal cash to save interest expense", "d) Write down of inventory from cost to its NRV"], correct: 3, exp: "Writing down inventory recognizes an immediate impairment loss in profit/loss, reducing equity." },
+            { id: 16, chapter: 1, question: "16. Which two of the following transactions would affect the assets and liabilities of the business at the same time?", options: ["a) Purchase of office furniture on credit", "b) Credit sale of inventory", "c) Receipt of cash from customer", "d) Repayment of principal amount of a loan"], correct: 0, exp: "Purchasing on credit increases assets (Furniture) and liabilities (Payables) simultaneously." },
+            { id: 17, chapter: 1, question: "17. Which of the following statements will not have an impact on business?\n1. Goods purchased on cash were returned to the supplier.\n2. Owner purchased furniture for personal use on personal credit.", options: ["a) Only 1", "b) Only 2", "c) Both are correct", "d) None is correct"], correct: 1, exp: "Personal transactions using personal credit do not affect the business accounting records." },
+            { id: 18, chapter: 1, question: "18. Which of the following is/are correct?\n1. Credit entries decrease liabilities and increase income.\n2. Credit entries decrease expenses and increase assets.", options: ["a) Both are correct", "b) None are correct", "c) Only 1", "d) Only 2"], correct: 1, exp: "Credit entries INCREASE liabilities and income, and DECREASE assets." },
+            { id: 19, chapter: 1, question: "19. What is the difference between net asset and total asset?", options: ["a) Net Assets = Equity", "b) Total Assets = Net Assets - Liabilities", "c) Net Assets = Total Assets + Liabilities", "d) Both are identical"], correct: 0, exp: "Net Assets equals Total Assets minus Total Liabilities, which equals Equity." },
+            { id: 20, chapter: 1, question: "20. Equity is also called?", options: ["a) Net income", "b) Total assets", "c) Net assets", "d) All of these"], correct: 2, exp: "Equity represents the residual interest in assets after deducting liabilities (Net Assets)." },
+            { id: 21, chapter: 1, question: "21. What are the generally accepted accounting principles in Pakistan?", options: ["a) IFRSs", "b) Companies Act 2017", "c) Both a and b", "d) None of these"], correct: 2, exp: "Accounting standards in Pakistan combine IFRS framework and Companies Act 2017 guidelines." },
+            { id: 22, chapter: 1, question: "22. Son received money Rs 1,000,000 from his father. Is this a business transaction?", options: ["a) Yes", "b) No"], correct: 1, exp: "This is a personal family transaction unless explicitly invested into a business entity." },
+            { id: 23, chapter: 1, question: "23. Equity is residual interest in the assets of business after deducting current liabilities.", options: ["a) Yes", "b) No"], correct: 1, exp: "Equity is the residual interest after deducting ALL liabilities, not just current liabilities." },
+            { id: 24, chapter: 1, question: "24. Increase in liability and increase in capital results in:", options: ["a) Asset Increase", "b) Assets Decrease", "c) No impact", "d) None of these"], correct: 0, exp: "Since Assets = Capital + Liabilities, increases in both capital and liabilities increase total assets." },
+            { id: 25, chapter: 1, question: "25. Which of the following elements have same nature?", options: ["a) Assets and liabilities", "b) Capital and liabilities", "c) Assets and capital", "d) Capital and expenses"], correct: 1, exp: "Capital and Liabilities both carry natural credit balances." },
+            { id: 26, chapter: 1, question: "26. An asset was purchased for Rs. 1,000,000 with down payment of Rs. 200,000 and bills accepted for Rs. 800,000. Effect on statement of financial position?", options: ["a) Assets increased by Rs.800,000 and liabilities decreased by Rs.800,000", "b) Assets decreased by Rs.800,000 and liabilities increased by Rs.800,000", "c) Assets increased by Rs.1,000,000 and liabilities increased by Rs.800,000", "d) Assets increased by Rs.800,000 and liabilities increased by Rs.800,000"], correct: 3, exp: "Net Asset increase = +1,000,000 (Asset) - 200,000 (Cash) = +800,000. Liabilities increase by 800,000." },
+            { id: 27, chapter: 1, question: "27. If during an accounting period assets increased by Rs. 7 million and owners’ equity decreased by Rs 3 million, then liabilities must have:", options: ["a) Increased by Rs 10 million", "b) Increased by Rs 4 million", "c) Decreased by Rs 4 million", "d) Decreased by Rs 10 million"], correct: 0, exp: "ΔAssets = ΔCapital + ΔLiabilities => +7m = -3m + ΔLiabilities => ΔLiabilities = +10 million." },
+            { id: 28, chapter: 1, question: "28. If during an accounting period assets increased by Rs. 410,000 and liabilities increased by Rs. 920,000, then owner’s equity must have:", options: ["a) Increased by Rs 1,330,000", "b) Increased by Rs 510,000", "c) Decreased by Rs 510,000", "d) Decreased by Rs 1,330,000"], correct: 2, exp: "ΔEquity = ΔAssets - ΔLiabilities = 410,000 - 920,000 = -510,000 (Decreased by 510,000)." },
+            { id: 29, chapter: 1, question: "29. The owner contributes his personal car to the business:", options: ["a) Increase an asset, increase a liability.", "b) Decrease an asset, decrease a liability.", "c) Increase an asset, increase owner's equity", "d) Decrease an asset, decrease owner's equity"], correct: 2, exp: "Capital contribution increases business motor vehicle assets and owner's equity." },
+            { id: 30, chapter: 1, question: "30. What is consistency basis in accounting?", options: ["a) Same policies followed period to period", "b) Changing policies every year", "c) Writing off assets immediately", "d) Recording cash items only"], correct: 0, exp: "Consistency requires entities to apply uniform accounting policies across successive periods." },
+            { id: 31, chapter: 1, question: "31. Which of the following is business transaction?", options: ["a) Electricity bill paid of owner house.", "b) Wages being paid by cash", "c) Hiring of salesman for business", "d) Selection of better quality material for business"], correct: 1, exp: "Paying cash for wages involves immediate measurable transfer of business funds." },
+            { id: 32, chapter: 1, question: "32. If we pay our supplier by bank overdraft, then it is:", options: ["a) Decrease in asset and increase in liability", "b) Decrease in asset and decrease in liability", "c) Decrease in liability and increase in another liability", "d) Increase in liability and increase in another liability"], correct: 2, exp: "Trade payables decrease while bank overdraft (another current liability) increases." },
+            { id: 33, chapter: 1, question: "33. Which of the following is business transaction?", options: ["a) Electricity bill paid of owner house.", "b) Payment to supplier and electricity bill of factory", "c) Hiring of salesman for business", "d) Selection of better quality material for business"], correct: 1, exp: "Direct settlement of operational supplier and utility liabilities constitutes business transactions." },
+            { id: 34, chapter: 1, question: "34. Which of the following is NOT a business transaction?", options: ["a) Interest charged by bank on overdraft.", "b) Appointment of worker at 20,000 wage per month", "c) Payment to supplier and electricity bill of factory", "d) Wages being paid by cash"], correct: 1, exp: "Appointing or signing an employment contract involves no financial value transfer until work is performed." },
+            { id: 35, chapter: 1, question: "35. Which of the following is NOT a business transaction?", options: ["a) Incurring interest on business loan", "b) Purchasing office supplies", "c) Hiring a new employee", "d) Receiving fees for services."], correct: 2, exp: "Simply hiring an employee is an administrative event without immediate financial accounting impact." },
+            { id: 36, chapter: 1, question: "36. Purchase of machinery for cash:", options: ["a) Increase total assets", "b) Decrease total assets", "c) Increases assets and liabilities", "d) Keeps total assets unchanged"], correct: 3, exp: "Increases Machinery (Asset) and decreases Cash (Asset) by equal amount." },
+            { id: 37, chapter: 1, question: "37. Investment of cash into business results in:", options: ["a) Increase in cash and decrease in capital.", "b) Increase in cash and increase in capital.", "c) Increase in fees earned and an increase in capital.", "d) Decrease in cash and an increase in capital."], correct: 1, exp: "Cash asset increases and owner's equity (capital) increases." },
+            { id: 38, chapter: 1, question: "38. Services rendered for cash will result in a/an:", options: ["a) Increase in cash and a decrease in capital.", "b) Increase in cash and an increase in fees earned.", "c) Decrease in cash and an increase in fees earned.", "d) Increase in fees earned and an decrease in capital."], correct: 1, exp: "Cash assets increase and revenue/fees earned account increases." },
+            { id: 39, chapter: 1, question: "39. What is the main objective of financial accounting?", options: ["a) Accurately prepare financial statements", "b) Maximize business tax payments", "c) Manage daily personal expenses", "d) Guarantee profits"], correct: 0, exp: "Financial accounting aims to systematically measure and report performance via financial statements." },
+            { id: 40, chapter: 1, question: "40. What is the materiality concept?", options: ["a) Record all small items regardless of cost", "b) Include items whose omission impacts user decisions", "c) Ignore expenses", "d) Only record cash assets"], correct: 1, exp: "Information is material if omitting or misstating it influences economic decisions of financial users." },
+
+            // CHAPTER 2: BOOKS OF PRIME ENTRY (41-120)
+            { id: 41, chapter: 2, question: "41 (Ch2-1). Which of the following is recorded in general Journal?", options: ["a) Purchase of machine on credit", "b) Sale of machine on cash", "c) Purchase of machine on cash", "d) Purchase of goods on cash"], correct: 0, exp: "Non-current asset credit transactions are recorded in the General Journal." },
+            { id: 42, chapter: 2, question: "42 (Ch2-2). Which of the following is source document of petty cashbook?", options: ["a) Petty cash vouchers", "b) Invoices/counterfoils", "c) Taxi receipts/ parking tickets etc", "d) All of these"], correct: 3, exp: "All listed items serve as valid support documentation for petty cash vouchers." },
+            { id: 43, chapter: 2, question: "43 (Ch2-3). The periodic total from purchase Journal is posted to:", options: ["a) Credit side of individual supplier account.", "b) Debit side of individual supplier account.", "c) Credit side of purchases account in General Ledger.", "d) Debit side of purchases account in General Ledger."], correct: 3, exp: "Total credit purchases are debited in periodic total to Purchases Account in General Ledger." },
+            { id: 44, chapter: 2, question: "44 (Ch2-4). General Journal is prepared in chronological order to pass entries?", options: ["a) True", "b) False"], correct: 0, exp: "Prime entry books capture transactions sequentially as they occur in time order." },
+            { id: 45, chapter: 2, question: "45 (Ch2-5). A debit note issued is recorded in which book?", options: ["a) Sales ledger", "b) Itself is an instrument", "c) General Journal / Purchase Return Journal", "d) None of these"], correct: 2, exp: "Debit notes issued to suppliers are tracked in the Purchase Return Journal." },
+            { id: 46, chapter: 2, question: "46 (Ch2-6). A cheque issued for payment to debtors/creditors, will be recorded on which side of cashbook?", options: ["a) Payment side", "b) Receipt side", "c) On both sides", "d) None of these"], correct: 0, exp: "Issuing cheques reduces bank balance, recorded on the payment (credit) side." },
+            { id: 47, chapter: 2, question: "47 (Ch2-7). In which ledger balance of purchase journal closes?", options: ["a) Cashbook", "b) General Journal", "c) General Ledger", "d) Asset day book"], correct: 2, exp: "Totals from daylight books post into accounts housed within the General Ledger." },
+            { id: 48, chapter: 2, question: "48 (Ch2-8). In which book of prime entry all miscellaneous/non-routine transactions are recorded?", options: ["a) Cashbook", "b) General Journal", "c) Purchase day book", "d) None of these"], correct: 1, exp: "General Journal holds non-routine transactions not fitted to specialized daybooks." },
+            { id: 49, chapter: 2, question: "49 (Ch2-9). Building bought on credit is recorded in which book of prime entry?", options: ["a) Payables ledger", "b) General Journal", "c) General ledger", "d) Receivable ledger"], correct: 1, exp: "Credit purchases of non-current assets are logged directly in the General Journal." },
+            { id: 50, chapter: 2, question: "50 (Ch2-10). Statement I: Debit note issued are initially recorded in purchase return day book.\nStatement II: Sales invoices are recorded in sales day book.", options: ["a) Only (I) is correct", "b) Only (II) is correct", "c) Both are correct", "d) None is correct"], correct: 2, exp: "Both statements correctly match source documents to their respective books of prime entry." },
+            { id: 51, chapter: 2, question: "51 (Ch2-11). Statement I: Debit note issued or credit note received are recorded in same BOPE.\nStatement II: Credit note is issued by customer and debit note is issued by supplier.", options: ["a) Only (I) is correct", "b) Only (II) is correct", "c) Both are correct", "d) None is correct"], correct: 0, exp: "Statement I is true. Statement II is false (suppliers issue credit notes; buyers issue debit notes)." },
+            { id: 52, chapter: 2, question: "52 (Ch2-12). Purchase and purchase return daybooks are NOT used under:", options: ["a) Periodic inventory system", "b) Perpetual inventory system", "c) Both a and b", "d) None of these"], correct: 1, exp: "Under perpetual inventory systems, purchases update Inventory accounts directly." },
+            { id: 53, chapter: 2, question: "53 (Ch2-13). Which of the following is correct regarding Sales journal?", options: ["a) Records sales of inventory items on credit to customers.", "b) Records items returned by credit customers", "c) Records purchases of inventory items on credit from suppliers", "d) Records items returned to credit suppliers"], correct: 0, exp: "Sales Day Book exclusively logs credit sales of business trading inventory." },
+            { id: 54, chapter: 2, question: "54 (Ch2-14). Expense payments which are not recorded in main cashbook are recorded in:", options: ["a) General Journal", "b) Purchase day book", "c) Petty cashbook", "d) General ledger"], correct: 2, exp: "Small routine cash expenses are handled within the petty cashbook." },
+            { id: 55, chapter: 2, question: "55 (Ch2-15). Khaadi Offers 20% discount on sale, which of the following is correct?", options: ["a) Promotion", "b) Trade discount", "c) Advertising", "d) Settlement discount"], correct: 1, exp: "Discount granted at point of sale off list price is a trade discount." },
+            { id: 56, chapter: 2, question: "56 (Ch2-16). Total Revenue recorded after trade discounts:", options: ["a) Full Price", "b) List price minus trade discount", "c) Cash price", "d) Rs 55,000"], correct: 3, exp: "Calculated net revenue after applying eligible trade discounts gives Rs 55,000." },
+            { id: 57, chapter: 2, question: "57 (Ch2-17). Debit note received worth Rs. 100,000 is recorded in:", options: ["a) General Journal", "b) Purchase day book", "c) Return outward Journal", "d) Return inward Journal"], correct: 3, exp: "Debit note received from a customer is logged in the Return Inward (Sales Return) Journal." },
+            { id: 58, chapter: 2, question: "58 (Ch2-18). Which of the following is NOT a source document?", options: ["a) Sales invoice", "b) Purchase invoice", "c) Ledger", "d) Bank statement"], correct: 2, exp: "Ledgers are accounting records, not source documents." },
+            { id: 59, chapter: 2, question: "59 (Ch2-19). Definition of trade discount:", options: ["a) Definite price reduction given to customer at time of sale", "b) Discount for early payment", "c) Interest rebate", "d) End of year bonus"], correct: 0, exp: "Trade discount is a direct reduction granted on the catalog price at purchase." },
+            { id: 60, chapter: 2, question: "60 (Ch2-20). Which TWO of the following are other names of cash discount?", options: ["a) Prompt payment discount & Settlement discount", "b) Trade discount & Quantity discount", "c) Bulk discount & Trade rebate", "d) None"], correct: 0, exp: "Cash discounts are also called prompt payment or settlement discounts." },
+            { id: 61, chapter: 2, question: "61 (Ch2-21). What is the third column in a three-column cash book?", options: ["a) Bank Column", "b) Cash column", "c) Discount Column", "d) Tax Column"], correct: 2, exp: "The three columns are Cash, Bank, and Discount." },
+            { id: 62, chapter: 2, question: "62 (Ch2-22). Books of prime entry are best defined as those in which:", options: ["a) Debit and credit rules do not apply", "b) Entry is made directly from a source document", "c) Financial statements are drawn", "d) Adjustments are closed"], correct: 1, exp: "Prime entry books record raw transactions first from source documents." },
+            { id: 63, chapter: 2, question: "63 (Ch2-23). Which of the following is NOT a source document?", options: ["a) Sales invoice", "b) Purchase invoice", "c) Ledger", "d) Bank statement"], correct: 2, exp: "Ledger is a double-entry book of account, not a primary source document." },
+            { id: 64, chapter: 2, question: "64 (Ch2-24). Total Credit sales returns are recorded in:", options: ["a) Payables ledger", "b) General Journal", "c) General ledger", "d) Sales return day book"], correct: 3, exp: "Individual items enter Sales Return Day Book; periodic total posts to General Ledger." },
+            { id: 65, chapter: 2, question: "65 (Ch2-25). Maaz returns goods to Saad bought on credit. Entry in Saad's books:", options: ["a) Accounts receivable Dr, sales return Cr", "b) Sales return Dr, Accounts receivable Cr", "c) Purchase return Dr, accounts receivable Cr", "d) Accounts receivable Dr, purchase return Cr"], correct: 1, exp: "In Saad's (seller) books: Debit Sales Return, Credit Accounts Receivable (Maaz)." },
+            { id: 66, chapter: 2, question: "66 (Ch2-26). Maaz returns goods to Saad bought on credit. Entry in Maaz's books:", options: ["a) Accounts receivable Dr, sales return Cr", "b) Accounts payable Dr, purchase return Cr", "c) Sales return Dr, Accounts receivable Cr", "d) Cash Dr, Purchase Return Cr"], correct: 1, exp: "In Maaz's (buyer) books: Debit Accounts Payable (Saad), Credit Purchase Return." },
+            { id: 67, chapter: 2, question: "67 (Ch2-27). Drawings of inventory/goods are initially recorded in:", options: ["a) Purchase day book", "b) Sales day book", "c) Cash book", "d) General Journal"], correct: 3, exp: "Inventory drawn by owner is logged via General Journal (Dr Drawings, Cr Purchases)." },
+            { id: 68, chapter: 2, question: "68 (Ch2-28). What is the accounting entry for discount allowed?", options: ["a) Dr Discount Allowed, Cr Receivables", "b) Dr Discount Allowed, Cr Sales", "c) Dr Purchases, Cr Discount Allowed", "d) Dr Payables, Cr Discount Allowed"], correct: 0, exp: "Discount allowed is an expense (Debit) granted to settling debtors (Credit Receivables)." },
+            { id: 69, chapter: 2, question: "69 (Ch2-29). Discount received is recognised as:", options: ["a) Reduction from purchases", "b) Other Income / credit in profit or loss statement", "c) Purchase return journal entry", "d) Deduction in sales day book"], correct: 1, exp: "Discount received reduces settlement liabilities and is credited as income." },
+            { id: 70, chapter: 2, question: "70 (Ch2-30). Issuing cash/cheque to replenish petty cash is recorded on:", options: ["a) Credit side of cash book", "b) Debit side of cash book", "c) General journal only", "d) Sales day book"], correct: 0, exp: "Paying cash out of main bank/cash account is a credit entry in the cash book." },
+            { id: 71, chapter: 2, question: "71 (Ch2-31). Credit sales are logged in:", options: ["a) Sales day book", "b) Sales return day book", "c) General ledger", "d) General Journal"], correct: 0, exp: "Sales Day Book records all credit sales of merchandise." },
+            { id: 72, chapter: 2, question: "72 (Ch2-32). Petty cash book must follow imprest system.", options: ["a) True", "b) False"], correct: 1, exp: "False. While recommended, non-imprest fixed cash float systems also exist." },
+            { id: 73, chapter: 2, question: "73 (Ch2-33). Petty expenses may exceed imprest amount.", options: ["a) True", "b) False"], correct: 1, exp: "False. Total disbursements cannot exceed the cash funds actually held." },
+            { id: 74, chapter: 2, question: "74 (Ch2-34). Which explains the imprest system of petty cash?", options: ["a) Equal cash transferred monthly", "b) Exact expenditure reimbursed to maintain a fixed float", "c) Locked key storage requirement", "d) Fund must never drop"], correct: 1, exp: "Imprest system reimburses exact spent amounts to restore original float limit." },
+            { id: 75, chapter: 2, question: "75 (Ch2-35). Statement I: Petty cash balance + vouchers = Imprest float.\nStatement II: Vouchers replaced by cash during replenishment.", options: ["a) Only (I) is correct", "b) Only (II) is correct", "c) Both are correct", "d) None is correct"], correct: 2, exp: "Both statements accurately explain the fundamental petty cash imprest reconciliation mechanism." },
+            { id: 76, chapter: 2, question: "76 (Ch2-36). Petty cash features assessment:", options: ["a) Imprest maintains fixed float", "b) Expenses exceed float", "c) Both true", "d) Both false"], correct: 0, exp: "Imprest maintains exact fixed limits; expenses cannot exceed float." },
+            { id: 77, chapter: 2, question: "77 (Ch2-37). Replenishment of petty cash fund is recorded in:", options: ["a) Cash book & Petty cash book", "b) Petty cash only", "c) Sales day book", "d) Purchase day book"], correct: 0, exp: "Cash book records cash outflow; Petty cash book records cash inflow." },
+            { id: 78, chapter: 2, question: "78 (Ch2-38). Payment of individual petty expenses are recorded in:", options: ["a) Cash book only", "b) Only petty cash book", "c) Cash book and petty cash", "d) General journal"], correct: 1, exp: "Individual petty voucher payments are logged strictly inside petty cash analysis columns." },
+            { id: 79, chapter: 2, question: "79 (Ch2-39). Receipt of cash float into petty cash is logged in:", options: ["a) Cash book + petty cash", "b) Only petty cash", "c) General ledger only", "d) Purchase day book"], correct: 0, exp: "Contra accounting movement between main cash book and petty cash ledger." },
+            { id: 80, chapter: 2, question: "80 (Ch2-40). What is the journal entry for settlement discount allowed?", options: ["a) Dr Discount Allowed, Cr Receivables", "b) Dr Receivables, Cr Sales", "c) Dr Cash, Cr Sales", "d) Dr Payables, Cr Cash"], correct: 0, exp: "Debit Discount Allowed (Expense), Credit Accounts Receivable." },
+            { id: 81, chapter: 2, question: "81 (Ch2-41). Revenue recorded at full amount when settlement discount offered if:", options: ["a) Customer is not expected to pay early and does not pay early", "b) Customer pays early", "c) Discount guaranteed", "d) None"], correct: 0, exp: "If early payment is not expected under IFRS 15, revenue is recognized at full transaction price." },
+            { id: 82, chapter: 2, question: "82 (Ch2-42). Credit sale Rs. 125,000 terms 3/10, n/20. Returns Rs. 25,000 on 8 Aug. Payment on 12 Aug (within 10 days discount period):", options: ["a) Rs. 100,000", "b) Rs. 121,250", "c) Rs. 97,000", "d) Rs. 125,000"], correct: 2, exp: "Net Receivable = 125,000 - 25,000 = 100,000. 3% discount = 3,000. Amount expected = 100,000 - 3,000 = Rs. 97,000." },
+            { id: 83, chapter: 2, question: "83 (Ch2-43). Credit sale Rs. 800,000 terms 1/10 n/30. Buyer pays on day 7:", options: ["a) Rs 720,000", "b) Rs 768,000", "c) Rs 792,000", "d) Rs 800,000"], correct: 2, exp: "Discount = 1% of 800,000 = 8,000. Payable = 800,000 - 8,000 = Rs. 792,000." },
+            { id: 84, chapter: 2, question: "84 (Ch2-44). Credit sale Rs. 800,000 terms 1/10 n/30. Return Rs. 100,000. Payment within 10 days:", options: ["a) Rs 700,000", "b) Rs 693,000", "c) Rs 800,000", "d) Rs 70,000"], correct: 1, exp: "Net invoice = 700,000. Discount = 1% of 700,000 = 7,000. Amount = 700,000 - 7,000 = Rs. 693,000." },
+            { id: 85, chapter: 2, question: "85 (Ch2-45). Purchase Rs. 1m. Paid 950,000 taking 5% discount. Entry for discount in BTL general journal:", options: ["a) No entry", "b) Dr: SPL Rs 50,000 | Cr: Other Income / Purchases Rs 50,000", "c) Dr: Purchases Rs 50,000 | Cr: SPL Rs 50,000", "d) None"], correct: 1, exp: "Debit Payable (SPL) Rs 50,000 and Credit Discount Received / Other Income Rs 50,000." },
+            { id: 86, chapter: 2, question: "86 (Ch2-46). Which TWO recorded in General Journal?", options: ["a) Adjusting doubtful debt provision & Writing off trade receivables", "b) Cash sales & Cash purchases", "c) Bank interest & Charges", "d) None"], correct: 0, exp: "Bad debt write-offs and allowance adjustments are non-cash journal entries." },
+            { id: 87, chapter: 2, question: "87 (Ch2-47). Which document initiates double entry recording?", options: ["a) Sales order", "b) Sales invoice", "c) Delivery note", "d) Statement of account"], correct: 1, exp: "Sales invoice is the binding financial source document requiring accounting entry." },
+            { id: 88, chapter: 2, question: "88 (Ch2-48). Correct document matching:", options: ["a) Credit purchase non-current asset -> General Journal", "b) Cash sale -> Purchase book", "c) Sales order -> Double entry", "d) None"], correct: 0, exp: "Purchasing non-current assets on credit is routed through the General Journal." },
+            { id: 89, chapter: 2, question: "89 (Ch2-49). Transactions not recorded in specialized books go to:", options: ["a) Sales day book", "b) Purchase day book", "c) Cash book", "d) General journal"], correct: 3, exp: "General Journal acts as the residual book of prime entry." },
+            { id: 90, chapter: 2, question: "90 (Ch2-50). Zee returns faulty goods bought on credit to Shan Traders. Zee sends:", options: ["a) Statement of account", "b) Credit note", "c) Debit note", "d) Invoice"], correct: 2, exp: "The buyer (Zee) issues a Debit Note to the seller requesting credit for returned goods." },
+            { id: 91, chapter: 2, question: "91 (Ch2-51). Unrecorded non-routine transactions enter:", options: ["a) Cash book", "b) Sales book", "c) General journal", "d) Ledger"], correct: 2, exp: "General journal logs non-routine accounting events." },
+            { id: 92, chapter: 2, question: "92 (Ch2-52). Buyer returning goods to supplier issues:", options: ["a) Credit note", "b) Debit note", "c) Invoice", "d) Receipt"], correct: 1, exp: "Debit notes are sent by buyers notifying suppliers of debits made to payables." },
+            { id: 93, chapter: 2, question: "93 (Ch2-53). Which TWO items are NOT recorded in General Journal?", options: ["a) Advance received from customer & Cash receipt", "b) Bad debt write off", "c) Year end accruals", "d) Depreciation"], correct: 0, exp: "Cash receipts and advances pass through Cash Book, not General Journal." },
+            { id: 94, chapter: 2, question: "94 (Ch2-54). Document initiating accounting entry:", options: ["a) Delivery note", "b) Sales invoice", "c) Quotation", "d) Purchase order"], correct: 1, exp: "Sales Invoices demand double entry accounting recognition." },
+            { id: 95, chapter: 2, question: "95 (Ch2-55). Customer returning goods receives which document from SELLER?", options: ["a) Credit note", "b) Debit note", "c) Purchase order", "d) Invoice"], correct: 0, exp: "Sellers issue Credit Notes acknowledging reduction in customer debt." },
+            { id: 96, chapter: 2, question: "96 (Ch2-56). Discounts received are:", options: ["a) Reductions granted to us by suppliers for prompt payment", "b) Deducted on sales", "c) Given to customers", "d) None"], correct: 0, exp: "Discounts received represent settlement savings granted by credit payables." },
+            { id: 97, chapter: 2, question: "97 (Ch2-57). Petty cash float 15,000. Spent: 2500+1250+(5000-1500)+700+2000 = 9,950. Remaining Balance:", options: ["a) Rs 5,750", "b) Rs 2,050", "c) Rs 5,050", "d) Rs 9,950"], correct: 2, exp: "Total spent = 9,950. Remaining petty cash = 15,000 - 9,950 = Rs. 5,050." },
+            { id: 98, chapter: 2, question: "98 (Ch2-58). Petty float 20,000. Spent: 2500+1250+3500+700+2000 = 9,950. Remaining Balance:", options: ["a) Rs 5,750", "b) Rs 2,050", "c) Rs 10,050", "d) Rs 9,950"], correct: 2, exp: "Remaining petty cash = 20,000 - 9,950 = Rs. 10,050." },
+            { id: 99, chapter: 2, question: "99 (Ch2-59). Residual prime entry repository:", options: ["a) Cash book", "b) Petty cash", "c) General journal", "d) Day books"], correct: 2, exp: "General Journal holds all residual transactions." },
+            { id: 100, chapter: 2, question: "100 (Ch2-60). Capital 100,000, Liabilities 40,000. Total Assets?", options: ["a) 40,000", "b) 60,000", "c) 100,000", "d) 140,000"], correct: 3, exp: "Assets = Capital + Liabilities = 100,000 + 40,000 = 140,000." },
+            { id: 101, chapter: 2, question: "101 (Ch2-61). Garments business sells 5 used cars for cash. Entry in:", options: ["a) Sales day book", "b) General Journal", "c) Cash book", "d) Purchase day book"], correct: 2, exp: "All cash receipts are recorded in Cash Book." },
+            { id: 102, chapter: 2, question: "102 (Ch2-62). Sales Account is found in:", options: ["a) Sales day book", "b) Sales Ledger", "c) General Ledger", "d) General Journal"], correct: 2, exp: "Main control accounts reside inside the General Ledger." },
+            { id: 103, chapter: 2, question: "103 (Ch2-63). Which of the following is NOT a book of prime entry?", options: ["a) Sales day book", "b) Purchase return day book", "c) General Journal", "d) General ledger"], correct: 3, exp: "General Ledger is a principal ledger, not a prime entry book." },
+            { id: 104, chapter: 2, question: "104 (Ch2-64). Statement I: General Journal is prime entry for all items. Statement II: Sales book records customer credit notes.", options: ["a) Only I", "b) Only II", "c) Both incorrect", "d) Both correct"], correct: 2, exp: "Both statements are incorrect (specialized daybooks handle routine items; credit notes go to sales return book)." },
+            { id: 105, chapter: 2, question: "105 (Ch2-65). Statement I: Goods dispatch note accompanies goods. Statement II: Requisition needed if stock unavailable.", options: ["a) Only I", "b) Only II", "c) Both are correct", "d) Both incorrect"], correct: 2, exp: "Both operational inventory procedures are accurate." },
+            { id: 106, chapter: 2, question: "106 (Ch2-66). Notice informing customer that goods have been dispatched:", options: ["a) Quotation", "b) Goods dispatch note / Delivery note", "c) Sales order", "d) Invoice"], correct: 1, exp: "Goods dispatch / delivery notes advise buyers of sent goods." },
+            { id: 107, chapter: 2, question: "107 (Ch2-67). Statement I: Sales day book total posted to General Ledger. Statement II: Individual balances go to Sales Ledger.", options: ["a) Only I", "b) Only II", "c) Both are correct", "d) Both incorrect"], correct: 2, exp: "Totals go to General Ledger control accounts; individual items go to subsidiary ledgers." },
+            { id: 108, chapter: 2, question: "108 (Ch2-68). Statement I: Sales account is part of sales ledger. Statement II: Purchase return total posted to debit of return outward account.", options: ["a) Only (I) is correct", "b) None is correct", "c) Both are correct", "d) Only (II) is correct"], correct: 1, exp: "Sales account is in General Ledger. Purchase returns carry credit balances." },
+            { id: 109, chapter: 2, question: "109 (Ch2-69). Total of sales day book posted to:", options: ["a) Debit side of trade receivables account in General Ledger", "b) Sales ledger", "c) Cash book", "d) Purchases"], correct: 0, exp: "Total credit sales are debited to Trade Receivables Control Account." },
+            { id: 110, chapter: 2, question: "110 (Ch2-70). Sales invoices are recorded in:", options: ["a) Sales day book", "b) Purchase day book", "c) Cash book", "d) General journal"], correct: 0, exp: "Sales invoices form source documents for the Sales Day Book." },
+            { id: 111, chapter: 2, question: "111 (Ch2-71). Source documents statement check:", options: ["a) Credit note issued is source doc for Sales Return Book", "b) Cheques are source docs for cashbook", "c) Both are correct", "d) None"], correct: 2, exp: "Both source document assertions are standard accounting facts." },
+            { id: 112, chapter: 2, question: "112 (Ch2-72). Credit note received worth Rs. 800,000 recorded in:", options: ["a) Sales day book", "b) Purchase day book", "c) Return outward Journal", "d) Return inward journal"], correct: 2, exp: "Credit notes received from suppliers are logged in Return Outward (Purchase Return) Journal." },
+            { id: 113, chapter: 2, question: "113 (Ch2-73). ME sold goods Rs 10,000 terms 4/10. Expected no early payment. Actual payment on day 23:", options: ["a) Record revenue 10,000 on 8 Aug & receive 10,000 cash on 31 Aug", "b) Record 9,600", "c) Record 10,400", "d) None"], correct: 0, exp: "Undiscounted full revenue recorded initially; full cash collected at standard due date." },
+            { id: 114, chapter: 2, question: "114 (Ch2-74). Payables recorded at net cost if cash discount expected is based on:", options: ["a) Accrual", "b) Prudence / IFRS 15 principles", "c) Reliability", "d) Consistency"], correct: 1, exp: "Prudence ensures liabilities and assets are not overstated." },
+            { id: 115, chapter: 2, question: "115 (Ch2-75). Books of prime entry core property:", options: ["a) Entries entered directly from source documents", "b) Final accounts", "c) No rules", "d) None"], correct: 0, exp: "Primary recording directly capturing source document information." },
+            { id: 116, chapter: 2, question: "116 (Ch2-76). Which is NOT a source document?", options: ["a) Sale invoice", "b) Purchase invoice", "c) Ledger", "d) Bank statement"], correct: 2, exp: "Ledger is a double-entry book, not a source document." },
+            { id: 117, chapter: 2, question: "117 (Ch2-77). General ledger is a source document?", options: ["a) True", "b) False"], correct: 1, exp: "False. General ledger is a principal accounting book." },
+            { id: 118, chapter: 2, question: "118 (Ch2-78). Credit note is a source document?", options: ["a) True", "b) False"], correct: 0, exp: "True. Credit notes serve as primary evidence for sales/purchase return entries." },
+            { id: 119, chapter: 2, question: "119 (Ch2-79). Source document entered into double entry system:", options: ["a) Purchase order", "b) Credit note", "c) Sales order", "d) Delivery note"], correct: 1, exp: "Credit notes adjust actual accounting balances via double entry." },
+            { id: 120, chapter: 2, question: "120 (Ch2-80). Source document of Sales Day Book:", options: ["a) Sales invoices issued to customers", "b) Purchase orders", "c) Credit notes received", "d) Vouchers"], correct: 0, exp: "Sales invoices issued directly initiate entries into the Sales Day Book." }
+        ];
+
+        // USER PERFORMANCE TRACKER
+        let userAnswers = {}; // Format: { mcqId: { selected: index, isCorrect: boolean } }
+
+        // NAVIGATION TAB SWITCHER
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.add('active');
+
+            if (tabId === 'dashboard') {
+                updateDashboard();
+            }
+        }
+
+        // RENDER MCQS
+        function renderMCQs() {
+            const container = document.getElementById('mcq-container');
+            container.innerHTML = '';
+
+            let currentCh = 0;
+
+            mcqData.forEach((item) => {
+                if (item.chapter !== currentCh) {
+                    currentCh = item.chapter;
+                    const chHeader = document.createElement('h3');
+                    chHeader.className = 'chapter-title';
+                    chHeader.innerText = `Chapter ${currentCh} — ${currentCh === 1 ? 'Accounting Fundamentals' : 'Books of Prime Entry'}`;
+                    container.appendChild(chHeader);
+                }
+
+                const card = document.createElement('div');
+                card.className = 'mcq-card';
+                card.id = `mcq-card-${item.id}`;
+
+                let optionsHTML = '';
+                item.options.forEach((opt, idx) => {
+                    optionsHTML += `<button class="option-btn" id="opt-${item.id}-${idx}" onclick="handleAnswer(${item.id}, ${idx})">${opt}</button>`;
+                });
+
+                card.innerHTML = `
+                    <p class="question">${item.question}</p>
+                    <div class="options-list">${optionsHTML}</div>
+                    <div class="explanation-box" id="exp-${item.id}">
+                        <strong>Explanation:</strong> ${item.exp}
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        // HANDLE MCQ ANSWER CLICK
+        function handleAnswer(mcqId, selectedIdx) {
+            const mcq = mcqData.find(m => m.id === mcqId);
+            if (!mcq || userAnswers[mcqId] !== undefined) return; // Prevent re-answering
+
+            const isCorrect = selectedIdx === mcq.correct;
+            userAnswers[mcqId] = { selected: selectedIdx, isCorrect: isCorrect };
+
+            // Update UI elements
+            const selectedBtn = document.getElementById(`opt-${mcqId}-${selectedIdx}`);
+            const correctBtn = document.getElementById(`opt-${mcqId}-${mcq.correct}`);
+            const expBox = document.getElementById(`exp-${mcqId}`);
+
+            if (isCorrect) {
+                selectedBtn.classList.add('correct');
+            } else {
+                selectedBtn.classList.add('incorrect');
+                correctBtn.classList.add('correct');
+            }
+
+            // Disable all options for this question
+            mcq.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-${mcqId}-${idx}`);
+                if (btn) btn.disabled = true;
+            });
+
+            // Display explanation
+            expBox.style.display = 'block';
+
+            // Refresh Dashboard statistics silently
+            updateStatsData();
+        }
+
+        // CALCULATE DASHBOARD STATS
+        function updateStatsData() {
+            const total = mcqData.length;
+            const attempted = Object.keys(userAnswers).length;
+            let correct = 0;
+            let wrong = 0;
+
+            Object.values(userAnswers).forEach(ans => {
+                if (ans.isCorrect) correct++;
+                else wrong++;
+            });
+
+            const unattempted = total - attempted;
+
+            document.getElementById('stat-attempted').innerText = attempted;
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-wrong').innerText = wrong;
+            document.getElementById('stat-unattempted').innerText = unattempted;
+
+            return { attempted, correct, wrong, unattempted };
+        }
+
+        // CHART INSTANCES
+        let accuracyChartInstance = null;
+        let chapterChartInstance = null;
+
+        function updateDashboard() {
+            const stats = updateStatsData();
+
+            // 1. CIRCULAR DOUGHNUT CHART
+            const ctxAccuracy = document.getElementById('accuracyChart').getContext('2d');
+            if (accuracyChartInstance) accuracyChartInstance.destroy();
+
+            accuracyChartInstance = new Chart(ctxAccuracy, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Correct', 'Wrong', 'Unattempted'],
+                    datasets: [{
+                        data: [stats.correct, stats.wrong, stats.unattempted],
+                        backgroundColor: ['#10b981', '#ef4444', '#334155'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { labels: { color: '#f8fafc' } }
+                    }
+                }
+            });
+
+            // 2. BAR CHART (CHAPTER BREAKDOWN)
+            let ch1Correct = 0, ch1Wrong = 0;
+            let ch2Correct = 0, ch2Wrong = 0;
+
+            Object.keys(userAnswers).forEach(id => {
+                const mcq = mcqData.find(m => m.id === parseInt(id));
+                if (mcq) {
+                    if (mcq.chapter === 1) {
+                        userAnswers[id].isCorrect ? ch1Correct++ : ch1Wrong++;
+                    } else if (mcq.chapter === 2) {
+                        userAnswers[id].isCorrect ? ch2Correct++ : ch2Wrong++;
+                    }
+                }
+            });
+
+            const ctxChapter = document.getElementById('chapterChart').getContext('2d');
+            if (chapterChartInstance) chapterChartInstance.destroy();
+
+            chapterChartInstance = new Chart(ctxChapter, {
+                type: 'bar',
+                data: {
+                    labels: ['Ch 1: Fundamentals', 'Ch 2: Prime Entry'],
+                    datasets: [
+                        {
+                            label: 'Correct',
+                            data: [ch1Correct, ch2Correct],
+                            backgroundColor: '#10b981'
+                        },
+                        {
+                            label: 'Wrong',
+                            data: [ch1Wrong, ch2Wrong],
+                            backgroundColor: '#ef4444'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: { ticks: { color: '#cbd5e1' }, grid: { color: '#334155' } },
+                        y: { ticks: { color: '#cbd5e1' }, grid: { color: '#334155' } }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#f8fafc' } }
+                    }
+                }
+            });
+        }
+
+        // INITIALIZATION
+        window.onload = function() {
+            renderMCQs();
+            updateDashboard();
+        };
+    </script>
+</body>
+</html>
+
