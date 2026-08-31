@@ -1,424 +1,2150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dawood Shaheed Assignment - Accounting MCQs</title>
-    <style>
-        :root {
-            --primary-color: #1a365d;
-            --secondary-color: #2b6cb0;
-            --accent-color: #319795;
-            --bg-color: #f7fafc;
-            --card-bg: #ffffff;
-            --text-color: #2d3748;
-            --border-color: #e2e8f0;
-            --correct-color: #38a169;
-            --wrong-color: #e53e3e;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="CA Warriors - Chapter 2 MCQs Practice App">
+<title>CA Warriors | Chapter 2 MCQs</title>
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-        }
+<style>
+/* =========================================================
+   CSS RESET
+========================================================= */
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
+html{
+    scroll-behavior:smooth;
+}
 
-        h1 {
-            color: var(--primary-color);
-            text-align: center;
-            margin-bottom: 25px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 10px;
-        }
+body{
+    min-height:100vh;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f4f6;
+    color:#111827;
+    line-height:1.6;
+}
 
-        /* Chapter Selection Navigation */
-        .chapter-nav {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-        }
+button,
+input,
+select{
+    font:inherit;
+}
 
-        .chapter-btn {
-            background-color: var(--border-color);
-            color: var(--text-color);
-            border: none;
-            padding: 10px 18px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
+button{
+    cursor:pointer;
+}
 
-        .chapter-btn.active, .chapter-btn:hover {
-            background-color: var(--secondary-color);
-            color: white;
-        }
+a{
+    text-decoration:none;
+    color:inherit;
+}
 
-        /* CBC Exam Container Styling */
-        .exam-card {
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 20px;
-            background: #fff;
-        }
+/* =========================================================
+   VARIABLES
+========================================================= */
+:root{
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --secondary:#7c3aed;
+    --success:#16a34a;
+    --danger:#dc2626;
+    --warning:#f59e0b;
 
-        .exam-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 12px;
-            margin-bottom: 20px;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
+    --dark:#111827;
+    --dark2:#1f2937;
+    --gray:#6b7280;
+    --light:#f3f4f6;
+    --white:#ffffff;
+    --border:#e5e7eb;
 
-        .question-text {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            line-height: 1.5;
-            white-space: pre-line;
-        }
+    --radius:18px;
+    --shadow:0 10px 30px rgba(0,0,0,.08);
+}
 
-        .options-list {
-            list-style-type: none;
-            padding: 0;
-            margin: 0 0 25px 0;
-        }
+/* =========================================================
+   MAIN APP
+========================================================= */
+.app{
+    min-height:100vh;
+}
 
-        .option-item {
-            margin-bottom: 12px;
-        }
+/* =========================================================
+   HEADER
+========================================================= */
+.header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(17,24,39,.96);
+    backdrop-filter:blur(12px);
+    color:white;
+    padding:12px 16px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
 
-        .option-label {
-            display: flex;
-            align-items: center;
-            padding: 12px;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
+.header-inner{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
 
-        .option-label:hover {
-            background-color: #edf2f7;
-        }
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
 
-        .option-label input {
-            margin-right: 12px;
-        }
+.logo-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    display:grid;
+    place-items:center;
+    font-size:21px;
+    font-weight:bold;
+}
 
-        /* Input / Short Answer text boxes */
-        .text-answer-input {
-            width: 100%;
-            padding: 10px;
-            font-size: 1rem;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            box-sizing: border-box;
-            margin-bottom: 20px;
-        }
+.logo-text h1{
+    font-size:18px;
+}
 
-        /* Footer & Step Controls */
-        .exam-controls {
-            display: flex;
-            justify-content: space-between;
-            border-top: 1px solid var(--border-color);
-            padding-top: 20px;
-        }
+.logo-text p{
+    color:#cbd5e1;
+    font-size:11px;
+}
 
-        .btn-ctrl {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-        }
+.menu-btn{
+    width:42px;
+    height:42px;
+    border:1px solid #374151;
+    background:#1f2937;
+    color:white;
+    border-radius:12px;
+    font-size:20px;
+}
 
-        .btn-prev { background-color: #718096; color: white; }
-        .btn-next { background-color: var(--secondary-color); color: white; }
-        .btn-end { background-color: var(--wrong-color); color: white; }
-        .btn-ctrl:disabled { opacity: 0.5; cursor: not-allowed; }
+/* =========================================================
+   NAVIGATION
+========================================================= */
+.nav{
+    display:none;
+    max-width:1100px;
+    margin:10px auto 0;
+    gap:8px;
+    flex-wrap:wrap;
+}
 
-        /* Results Display */
-        .results-box {
-            display: none;
-            text-align: center;
-            padding: 20px;
-        }
+.nav.show{
+    display:flex;
+}
 
-        .correct { color: var(--correct-color); font-weight: bold; }
-        .incorrect { color: var(--wrong-color); font-weight: bold; }
-    </style>
+.nav button{
+    border:0;
+    background:#374151;
+    color:white;
+    padding:9px 13px;
+    border-radius:10px;
+    font-size:13px;
+}
+
+.nav button:hover{
+    background:var(--primary);
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero{
+    max-width:1100px;
+    margin:20px auto;
+    padding:0 15px;
+}
+
+.hero-card{
+    background:linear-gradient(135deg,#111827,#1e3a8a,#4c1d95);
+    color:white;
+    border-radius:24px;
+    padding:30px 22px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+}
+
+.hero-card::after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    right:-70px;
+    top:-70px;
+}
+
+.hero-card h2{
+    font-size:clamp(25px,6vw,42px);
+    margin-bottom:8px;
+    position:relative;
+    z-index:1;
+}
+
+.hero-card p{
+    color:#dbeafe;
+    max-width:700px;
+    position:relative;
+    z-index:1;
+}
+
+.creator{
+    margin-top:15px;
+    font-size:12px;
+    color:#c4b5fd;
+    position:relative;
+    z-index:1;
+}
+
+/* =========================================================
+   STATS
+========================================================= */
+.stats{
+    max-width:1100px;
+    margin:0 auto 20px;
+    padding:0 15px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.stat{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:18px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+
+.stat strong{
+    display:block;
+    font-size:25px;
+    color:var(--primary);
+}
+
+.stat span{
+    color:var(--gray);
+    font-size:12px;
+}
+
+/* =========================================================
+   CONTROLS
+========================================================= */
+.controls{
+    max-width:1100px;
+    margin:auto;
+    padding:0 15px 20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.search{
+    flex:1 1 220px;
+    border:1px solid var(--border);
+    background:white;
+    border-radius:12px;
+    padding:12px 14px;
+    outline:none;
+}
+
+.search:focus{
+    border-color:var(--primary);
+}
+
+.filter{
+    border:1px solid var(--border);
+    background:white;
+    border-radius:12px;
+    padding:12px;
+    outline:none;
+}
+
+/* =========================================================
+   QUIZ
+========================================================= */
+.quiz-container{
+    max-width:1100px;
+    margin:auto;
+    padding:0 15px 40px;
+}
+
+.question-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-bottom:16px;
+    box-shadow:var(--shadow);
+    transition:.25s;
+}
+
+.question-card:hover{
+    transform:translateY(-2px);
+}
+
+.q-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:12px;
+}
+
+.q-number{
+    color:var(--primary);
+    font-size:13px;
+    font-weight:bold;
+}
+
+.badge{
+    padding:4px 9px;
+    background:#eff6ff;
+    color:var(--primary);
+    border-radius:20px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.question{
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.options{
+    display:grid;
+    gap:9px;
+}
+
+.option{
+    border:1px solid var(--border);
+    background:#f9fafb;
+    border-radius:12px;
+    padding:12px;
+    text-align:left;
+    width:100%;
+    transition:.2s;
+}
+
+.option:hover{
+    background:#eff6ff;
+    border-color:#93c5fd;
+}
+
+.option.correct{
+    background:#dcfce7;
+    border-color:#22c55e;
+    color:#166534;
+}
+
+.option.wrong{
+    background:#fee2e2;
+    border-color:#ef4444;
+    color:#991b1b;
+}
+
+.option.disabled{
+    pointer-events:none;
+}
+
+.answer{
+    display:none;
+    margin-top:12px;
+    padding:11px;
+    border-radius:10px;
+    background:#f0fdf4;
+    color:#166534;
+    font-size:13px;
+}
+
+.answer.show{
+    display:block;
+}
+
+/* =========================================================
+   QUIZ MODE
+========================================================= */
+.quiz-mode{
+    display:none;
+    max-width:700px;
+    margin:20px auto;
+    padding:0 15px 50px;
+}
+
+.quiz-mode.active{
+    display:block;
+}
+
+.quiz-box{
+    background:white;
+    border-radius:22px;
+    padding:22px;
+    box-shadow:var(--shadow);
+}
+
+.progress-wrap{
+    height:8px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+    margin:12px 0 20px;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    transition:.3s;
+}
+
+.quiz-question{
+    font-size:20px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.quiz-option{
+    display:block;
+    width:100%;
+    padding:14px;
+    margin:9px 0;
+    background:#f9fafb;
+    border:1px solid var(--border);
+    border-radius:12px;
+    text-align:left;
+}
+
+.quiz-option.correct{
+    background:#dcfce7;
+    border-color:#22c55e;
+}
+
+.quiz-option.wrong{
+    background:#fee2e2;
+    border-color:#ef4444;
+}
+
+.quiz-actions{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:20px;
+}
+
+.btn{
+    border:0;
+    border-radius:12px;
+    padding:11px 16px;
+    font-weight:bold;
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--primary-dark);
+}
+
+.btn-dark{
+    background:var(--dark);
+    color:white;
+}
+
+.btn-light{
+    background:#e5e7eb;
+    color:#111827;
+}
+
+/* =========================================================
+   RESULT
+========================================================= */
+.result{
+    display:none;
+    text-align:center;
+    padding:30px 10px;
+}
+
+.result.show{
+    display:block;
+}
+
+.score-circle{
+    width:150px;
+    height:150px;
+    margin:10px auto 20px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    font-size:32px;
+    font-weight:bold;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.footer{
+    background:#111827;
+    color:#9ca3af;
+    text-align:center;
+    padding:25px 15px;
+    font-size:12px;
+}
+
+.footer strong{
+    color:white;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:2000;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:min(500px,100%);
+    background:white;
+    border-radius:20px;
+    padding:24px;
+    max-height:90vh;
+    overflow:auto;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.close{
+    border:0;
+    background:#fee2e2;
+    color:#991b1b;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+body.dark{
+    background:#030712;
+    color:#f9fafb;
+}
+
+body.dark .question-card,
+body.dark .stat,
+body.dark .quiz-box,
+body.dark .modal-box,
+body.dark .search,
+body.dark .filter{
+    background:#111827;
+    border-color:#374151;
+    color:#f9fafb;
+}
+
+body.dark .option,
+body.dark .quiz-option{
+    background:#1f2937;
+    border-color:#374151;
+    color:#f9fafb;
+}
+
+body.dark .option:hover{
+    background:#172554;
+}
+
+body.dark .question-card .badge{
+    background:#172554;
+}
+
+body.dark .footer{
+    background:#020617;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media(min-width:700px){
+    .stats{
+        grid-template-columns:repeat(4,1fr);
+    }
+
+    .question-card{
+        padding:25px;
+    }
+
+    .hero-card{
+        padding:45px;
+    }
+}
+
+@media(max-width:480px){
+    .hero-card{
+        padding:25px 18px;
+    }
+
+    .question{
+        font-size:15px;
+    }
+
+    .option{
+        font-size:13px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<div class="container">
-    <h1>Dawood Shaheed Assignment</h1>
+<div class="app">
 
-    <div class="chapter-nav">
-        <button class="chapter-btn active" onclick="loadChapter(1)">Chapter 1</button>
-        <button class="chapter-btn" onclick="loadChapter(2)">Chapter 2: Books of Prime Entry</button>
-        <button class="chapter-btn" disabled>Chapter 3</button>
-        <button class="chapter-btn" disabled>Chapter 4</button>
-        <button class="chapter-btn" disabled>Chapter 5</button>
-    </div>
+<!-- =======================================================
+     HEADER
+======================================================= -->
+<header class="header">
+    <div class="header-inner">
 
-    <div id="exam-interface" class="exam-card">
-        <div class="exam-header">
-            <span id="chapter-title">Chapter 1</span>
-            <span id="question-counter">Question 1 of 120</span>
+        <div class="logo">
+            <div class="logo-icon">CA</div>
+            <div class="logo-text">
+                <h1>CA WARRIORS</h1>
+                <p>Study • Practice • Succeed</p>
+            </div>
         </div>
 
-        <div id="question-body">
-            <div id="question-text" class="question-text"></div>
-            <div id="options-container"></div>
-        </div>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
 
-        <div class="exam-controls">
-            <button id="prev-btn" class="btn-ctrl btn-prev" onclick="navigate(-1)">Previous</button>
-            <button id="next-btn" class="btn-ctrl btn-next" onclick="navigate(1)">Next</button>
-            <button id="end-btn" class="btn-ctrl btn-end" onclick="finishExam()">End Test</button>
+    <nav class="nav" id="nav">
+        <button onclick="showHome()">🏠 Home</button>
+        <button onclick="startQuiz()">🎯 Quiz Mode</button>
+        <button onclick="openAbout()">ℹ️ About</button>
+        <button onclick="toggleDark()">🌙 Dark Mode</button>
+    </nav>
+</header>
+
+
+<!-- =======================================================
+     HOME
+======================================================= -->
+<section id="home">
+
+    <div class="hero">
+        <div class="hero-card">
+            <h2>Chapter 2 MCQs</h2>
+            <p>
+                Practice your CA syllabus MCQs with instant answers,
+                explanations, search, filtering and quiz mode.
+            </p>
+
+            <div class="creator">
+                Made by : ASAD UR RAHMAN (CA)
+            </div>
         </div>
     </div>
 
-    <div id="results-interface" class="results-box">
-        <h2>Exam Finished</h2>
-        <p id="score-text"></p>
-        <button class="btn-ctrl btn-next" onclick="restartExam()">Restart Chapter</button>
+
+    <!-- ===================================================
+         STATS
+    =================================================== -->
+    <div class="stats">
+
+        <div class="stat">
+            <strong id="totalCount">0</strong>
+            <span>Total MCQs</span>
+        </div>
+
+        <div class="stat">
+            <strong id="answeredCount">0</strong>
+            <span>Answered</span>
+        </div>
+
+        <div class="stat">
+            <strong id="correctCount">0</strong>
+            <span>Correct</span>
+        </div>
+
+        <div class="stat">
+            <strong id="percentage">0%</strong>
+            <span>Accuracy</span>
+        </div>
+
     </div>
+
+
+    <!-- ===================================================
+         CONTROLS
+    =================================================== -->
+    <div class="controls">
+
+        <input
+            type="search"
+            class="search"
+            id="search"
+            placeholder="🔍 Search MCQs..."
+            oninput="renderMCQs()"
+        >
+
+        <select class="filter" id="filter" onchange="renderMCQs()">
+            <option value="all">All Questions</option>
+            <option value="answered">Answered</option>
+            <option value="unanswered">Unanswered</option>
+            <option value="correct">Correct</option>
+            <option value="wrong">Wrong</option>
+        </select>
+
+        <button class="btn btn-primary" onclick="startQuiz()">
+            🎯 Start Quiz
+        </button>
+
+        <button class="btn btn-light" onclick="resetProgress()">
+            ↻ Reset
+        </button>
+
+    </div>
+
+
+    <!-- ===================================================
+         MCQS
+    =================================================== -->
+    <main class="quiz-container" id="mcqContainer"></main>
+
+</section>
+
+
+<!-- =======================================================
+     QUIZ MODE
+======================================================= -->
+<section class="quiz-mode" id="quizMode">
+
+    <div class="quiz-box">
+
+        <div class="q-top">
+            <span class="q-number" id="quizNumber">Question 1</span>
+            <span class="badge" id="quizScore">Score: 0</span>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="quiz-question" id="quizQuestion"></div>
+
+        <div id="quizOptions"></div>
+
+        <div class="quiz-actions">
+            <button class="btn btn-light" onclick="showHome()">
+                ← Back
+            </button>
+
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                Next →
+            </button>
+        </div>
+
+        <div class="result" id="result">
+
+            <div class="score-circle" id="finalScore">
+                0%
+            </div>
+
+            <h2>Quiz Completed 🎉</h2>
+
+            <p id="resultText"></p>
+
+            <br>
+
+            <button class="btn btn-primary" onclick="startQuiz()">
+                Try Again
+            </button>
+
+            <button class="btn btn-dark" onclick="showHome()">
+                Home
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =======================================================
+     FOOTER
+======================================================= -->
+<footer class="footer">
+    <p>© 2026 CA Warriors</p>
+    <p><strong>Made by : ASAD UR RAHMAN (CA)</strong></p>
+    <p>Chapter 2 MCQs Practice System</p>
+</footer>
+
+
+<!-- =======================================================
+     ABOUT MODAL
+======================================================= -->
+<div class="modal" id="aboutModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2>CA Warriors</h2>
+            <button class="close" onclick="closeAbout()">×</button>
+        </div>
+
+        <p>
+            Welcome to CA Warriors — a simple MCQ practice system
+            designed for accounting and CA students.
+        </p>
+
+        <br>
+
+        <p>
+            Features include:
+        </p>
+
+        <ul style="padding-left:20px;margin-top:8px;">
+            <li>Chapter 2 MCQs</li>
+            <li>Instant answer checking</li>
+            <li>Search MCQs</li>
+            <li>Question filtering</li>
+            <li>Quiz mode</li>
+            <li>Score tracking</li>
+            <li>Dark mode</li>
+            <li>Progress saved on the device</li>
+        </ul>
+
+        <br>
+
+        <p>
+            <strong>Creator:</strong> Asad Ur Rahman (CA)
+        </p>
+
+    </div>
+
 </div>
 
+
 <script>
-// Quiz Data Store
-const examData = {
-    1: Array.from({ length: 120 }, (_, i) => ({
-        id: i + 1,
-        question: `Chapter 1 Question ${i + 1}: Sample existing accounting query?`,
-        options: ["Option A", "Option B", "Option C", "Option D"],
-        type: "mcq",
-        answer: [0]
-    })),
-    2: [
-        { id: 1, question: "Which of the following is recorded in general Journal?", options: ["a) Purchase of machine on credit", "b) Sale of machine on cash", "c) Purchase of machine on cash", "d) Purchase of goods on cash"], type: "mcq", answer: [0] },
-        { id: 2, question: "Which of the following is source document of petty cashbook?", options: ["a) Petty cash vouchers", "b) Invoices/counterfoils", "c) Taxi receipts/parking tickets etc", "d) All of these"], type: "mcq", answer: [3] },
-        { id: 3, question: "The periodic total from purchase Journal is posted to", options: ["a) Credit side of individual supplier account", "b) Debit side of individual supplier account", "c) Credit side of purchases account in General Ledger", "d) Debit side of purchases account in General Ledger"], type: "mcq", answer: [3] },
-        { id: 4, question: "General Journal is prepared in chronological order to pass entries?", options: ["a) True", "b) False"], type: "mcq", answer: [0] },
-        { id: 5, question: "A debit note issued is recorded in which book?", options: ["a) Sales ledger", "b) Itself is an instrument", "c) General Journal", "d) None of these"], type: "mcq", answer: [1] },
-        { id: 6, question: "A cheque issued for payment to debtors, will be recorded on which side of cashbook", options: ["a) Payment side", "b) Receipt side", "c) On both sides", "d) None of these"], type: "mcq", answer: [0] },
-        { id: 7, question: "Building bought on credit is recorded in which book of prime entry?", options: ["a) Cashbook", "b) General Journal", "c) Purchase day book", "d) Asset day book"], type: "mcq", answer: [1] },
-        { id: 8, question: "In which book of prime entry all transactions are recorded?", options: ["a) Cashbook", "b) General Journal", "c) Purchase day book", "d) None of these"], type: "mcq", answer: [1] },
-        { id: 9, question: "In which ledger balance of purchase journal closes?", options: ["a) Payables ledger", "b) General Journal", "c) General ledger", "d) Receivable ledger"], type: "mcq", answer: [2] },
-        { id: 10, question: "Which of the following statements is/are correct?\n(I) Debit note issued are initially recorded in purchase day book.\n(II) Sales invoices are recorded in sales day book.", options: ["a) Only (I) is correct", "b) Only (II) is correct", "c) Both are correct", "d) None is correct"], type: "mcq", answer: [1] },
-        { id: 11, question: "Which of the following statements is/are correct?\n(I) Debit note issued or credit note received are recorded in same BOPE.\n(II) Credit note is issued by customer and debit note is issued by supplier.", options: ["a) Only (I) is correct", "b) Only (II) is correct", "c) Both are correct", "d) None is correct"], type: "mcq", answer: [3] },
-        { id: 12, question: "Purchase and purchase return do not belong to:", options: ["a) Periodic inventory system", "b) Perpetual inventory system", "c) Both a and b", "d) None of these"], type: "mcq", answer: [2] },
-        { id: 13, question: "Which of the following is correct regarding Sales journal?", options: ["a) Records sales of inventory items on credit to customers", "b) Records items returned by credit customers", "c) Records purchases of inventory items on credit from suppliers", "d) Records items returned to credit suppliers"], type: "mcq", answer: [0] },
-        { id: 14, question: "Expense payments which are not recorded in cashbook, are recorded in:", options: ["a) General Journal", "b) Purchase day book", "c) Petty cashbook", "d) General ledger"], type: "mcq", answer: [2] },
-        { id: 15, question: "Khaadi Offers 20% discount on sale, which of the following is correct?", options: ["a) Promotion", "b) Marketing", "c) Advertising", "d) All of these"], type: "mcq", answer: [0] },
-        { id: 16, question: "Kaller traders (KT) Offers 20% trade discount on services of Rs. 20,000. On 30 September 2023 KT gives Mr. Zeeshan and Mr. Abid settlement discount on sales of Rs. 18,000 and Rs. 25,000 respectively with terms 2/10, n/30. Both availed the settlement discount. Of what amount revenue should be recorded?", options: ["a) Rs. 20,000", "b) Rs. 18,000", "c) Rs. 25,000", "d) Rs. 55,000"], type: "mcq", answer: [3] },
-        { id: 17, question: "In which book of prime entry debit note received worth Rs. 100,000 would be recorded?", options: ["a) General Journal", "b) Purchase day book", "c) Return outward Journal", "d) Return inward Journal"], type: "mcq", answer: [2] },
-        { id: 18, question: "Which of the following is not a source document?", options: ["a) Sales invoice", "b) Purchase invoice", "c) Ledger", "d) Bank statement"], type: "mcq", answer: [2] },
-        { id: 19, question: "What is the definition of trade discount?", options: ["a) The definite price reduction given to customer at the time of sales transaction", "b) The discount offered to persuade customers to pay earlier", "c) The discount given to customer at the time of payment", "d) All of these"], type: "mcq", answer: [0] },
-        { id: 20, question: "Which TWO of the following are other names of cash discount?", options: ["a) Trade discount", "b) Prompt payment discount", "c) Discount Received", "d) Settlement discount"], type: "checkbox", answer: [1, 3] },
-        { id: 21, question: "What is third column in three column cash book?", options: ["a) Bank Column", "b) Cash column", "c) Discount Column", "d) None of these"], type: "mcq", answer: [2] },
-        { id: 22, question: "The books of prime entry are best defined as those in which:", options: ["a) debit and credit rules does not follow", "b) memorandum ledger accounts are prepared", "c) Subsidiary ledger accounts are prepared", "d) Entry is made through source document"], type: "mcq", answer: [3] },
-        { id: 23, question: "Which of the following is not a source document?", options: ["a) Sale invoice", "b) Purchase invoice", "c) Ledger", "d) Bank statement"], type: "mcq", answer: [2] },
-        { id: 24, question: "Total Credit sales return recorded in ledger.", options: ["a) Payables ledger", "b) General Journal", "c) General ledger", "d) Receivable ledger"], type: "mcq", answer: [2] },
-        { id: 25, question: "Maaz return goods to Saad which he bought on credit. How is this recorded in Saad's books?", options: ["a) Accounts receivable Dr, sales return Cr", "b) sales return Dr, Accounts receivable Cr", "c) purchase return Dr accounts receivable Cr", "d) accounts receivable Dr purchase return Cr"], type: "mcq", answer: [1] },
-        { id: 26, question: "Maaz return goods to Saad which he bought on credit. How is this recorded in Maaz's books?", options: ["a) Accounts receivable Dr, sales return Cr", "b) sales return Dr, Accounts receivable Cr", "c) purchase return Dr accounts receivable Cr", "d) accounts payable Dr purchase return Cr"], type: "mcq", answer: [3] },
-        { id: 27, question: "In which book of prime entry drawings is initially recorded?", options: ["a) Purchase day book", "b) Sales day book", "c) Cash book", "d) General Journal"], type: "mcq", answer: [2] },
-        { id: 28, question: "What is the entry of discount allowed?", options: ["a) Debit: Discount Allowed Credit: Sales", "b) Debit: Discount Allowed Credit: Receivables", "c) Debit: Discount Allowed Credit: purchases", "d) Debit: Discount Allowed Credit: Payables"], type: "mcq", answer: [1] },
-        { id: 29, question: "Discount received is recognised as:", options: ["a) Reduction from purchases in general journal", "b) Expense in profit or loss statement", "c) In purchase return journal", "d) Deduction in purchase day book"], type: "mcq", answer: [0] },
-        { id: 30, question: "If we issue amount to replenish petty cash book, then it is recorded in", options: ["a) General journal", "b) Debit side of cash book", "c) Credit side of cash book", "d) General ledger"], type: "mcq", answer: [2] },
-        { id: 31, question: "Sales are recorded in?", options: ["a) Sales day book", "b) Sales return day book", "c) General ledger", "d) General Journal"], type: "mcq", answer: [0] },
-        { id: 32, question: "Petty cash book must follow imprest system", options: ["a) True", "b) False"], type: "mcq", answer: [0] },
-        { id: 33, question: "Petty expenses may exceed imprest amount.", options: ["a) True", "b) False"], type: "mcq", answer: [1] },
-        { id: 34, question: "Which of the following best explains the imprest system of petty cash?", options: ["a) Each month an equal amount of cash is transferred into petty cash", "b) The exact amount of petty cash expenditure is reimbursed at intervals to maintain a fixed float", "c) The petty cash must be kept under lock and key", "d) The petty cash total must never fall below the imprest amount"], type: "mcq", answer: [1] },
-        { id: 35, question: "Which of the following is/are correct?\n(I) Petty cash balance plus the amount on invoices and notes should be equal to imprest amount.\n(II) Periodically the invoices are removed and replaced by cash to re-establish the imprest in cash.", options: ["a) Only (I) is correct", "b) Only (II) is correct", "c) Both are correct", "d) None is correct"], type: "mcq", answer: [2] },
-        { id: 36, question: "Which of the following is/are correct?\n(I) Petty cashbook must follow imprest system.\n(II) Petty expenses may exceed imprest amount.", options: ["a) Only (I) is correct", "b) Only (II) is correct", "c) Both are correct", "d) None is correct"], type: "mcq", answer: [0] },
-        { id: 37, question: "Replenishment in petty cash fund is recorded in", options: ["a) Cash book + petty cash", "b) Petty cash", "c) Sales day book", "d) Purchase day book"], type: "mcq", answer: [0] },
-        { id: 38, question: "Payment of expenses from petty cash fund are recorded in:", options: ["a) Cash book only", "b) Only Petty cash book", "c) Cash book as well as petty cash", "d) General journal only"], type: "mcq", answer: [1] },
-        { id: 39, question: "The funds of petty cash book are recorded in", options: ["a) Cash book + petty cash", "b) Only Petty cash", "c) Only cash book", "d) General ledger"], type: "mcq", answer: [0] },
-        { id: 40, question: "What is the Journal entry of settlement discount?", type: "text", answer: "Discount Allowed/Sales Dr Receivables Cr" },
-        { id: 41, question: "A business is offering a settlement discount to customers. In which TWO of the following situations, the revenue is required to be recorded at the full amount at the time sale?", options: ["a) The customer is not expected to pay early and does not pay early as expected", "b) The customer is expected to pay early and pays early as expected", "c) The customer is not expected to pay early but pays early", "d) The customer is expected to pay early and does not pay early"], type: "checkbox", answer: [0, 3] },
-        { id: 42, question: "On 4 August 2022 goods were sold on credit for Rs. 125,000 with credit term of 3/10, n/20. On 8 August 2022 goods of Rs. 25,000 were returned by the buyer. How much should the seller expect to receive if the buyer pays on 12 August 2022?", options: ["a) Rs. 100,000", "b) Rs. 121,250", "c) Rs. 125,000", "d) Rs. 97,000"], type: "mcq", answer: [3] },
-        { id: 43, question: "On 1 June 2022 goods were sold on credit for Rs 800,000 with credit terms of 1/10 n/30. How much should the seller expect to receive if the buyer pays on 8 June 2022?", options: ["a) Rs 720,000", "b) Rs 768,000", "c) Rs 792,000", "d) No change in amount"], type: "mcq", answer: [2] },
-        { id: 44, question: "On 1 June 2022 goods were sold on credit for Rs 800,000 with credit terms of 1/10 n/30. On 8 June 2022 goods of Rs 100,000 were returned by the buyer. How much should the seller expect to receive if the buyer pays on 8 June 2022?", options: ["a) Rs 70,000", "b) Rs 800,000", "c) Rs 700,000", "d) Rs 693,000"], type: "mcq", answer: [3] },
-        { id: 45, question: "BTL purchased goods for Rs. 1 million on credit from SPL on 5th December. If BTL pays the full amount within 10 days, it will be allowed a settlement discount of 5%. BTL paid Rs. 950,000 on 12th December and availed the settlement discount. At the time of payment, the accountant at BTL posted Rs. 950,000 on the payment side of cash book. What will be the entry in the General Journal to record the discount?", options: ["a) No entry", "b) Dr: SPL by Rs. 50,000", "c) Dr: Purchases by Rs. 50,000 Cr: SPL Rs 50,000", "d) Dr: SPL by Rs. 50,000 Cr: other income Rs 50,000"], type: "mcq", answer: [2] },
-        { id: 46, question: "Which TWO of the following would be recorded in General journal?", options: ["a) Increase in provision of doubtful debts", "b) Advance received from customer", "c) Write off of a trade receivable balance", "d) Receipt of a written off balance"], type: "checkbox", answer: [0, 2] },
-        { id: 47, question: "Which of the following document would require a double entry?", options: ["a) Sales order", "b) Sales invoices", "c) Delivery note", "d) Statement of account"], type: "mcq", answer: [1] },
-        { id: 48, question: "Match each of the following transaction with appropriate book of prime entry:\nSales made on credit -> Sales day book\nSales made on cash -> Cash book\nReturn by credit customer -> Return inward journal\nPurchase of non-current asset on credit -> General journal", type: "text", answer: "matched" },
-        { id: 49, question: "A transaction not recorded in any other books of original entry is recorded in:", options: ["a) Sales day book", "b) Purchase day book", "c) Cash book", "d) General journal"], type: "mcq", answer: [3] },
-        { id: 50, question: "Zee bought goods on credit from Shan traders. The goods were not according to the required specification and therefore returned to ST. which document should zee send to ST", options: ["a) Statement of account", "b) Credit note", "c) Debit note", "d) Invoice"], type: "mcq", answer: [2] },
-        { id: 51, question: "A transaction not recorded in any other books of original entry is recorded in:", options: ["a) Sales day book", "b) Purchases day book", "c) General journal", "d) Cash book"], type: "mcq", answer: [2] },
-        { id: 52, question: "Zee bought goods on credit from Shan Traders (ST). The goods were not according to the required specifications and therefore returned to ST. Which document should Zee send to ST?", options: ["a) Credit note", "b) Debit note", "c) Invoice", "d) Statement of account"], type: "mcq", answer: [1] },
-        { id: 53, question: "Which TWO of the following would NOT be recorded in General journal?", options: ["a) Increase in provision of doubtful debts", "b) Advance received from customer", "c) Write off of a trade receivable balance", "d) Receipt of a written off balance"], type: "checkbox", answer: [1, 3] },
-        { id: 54, question: "Which of the following document would require a double entry?", options: ["a) Sales order", "b) Sales invoices", "c) Delivery note", "d) Statement of account"], type: "mcq", answer: [1] },
-        { id: 55, question: "Zee bought goods on credit from Shan Traders (ST). The goods were not according to the required specifications and therefore returned to ST. Which document should Zee send to ST?", options: ["a) Credit note", "b) Debit note", "c) Invoice", "d) Statement of account"], type: "mcq", answer: [1] },
-        { id: 56, question: "Discounts received are", options: ["a) Buyer of goods granted discount by seller", "b) Deducted when we receive cash", "c) Given by us when we sell goods on credit", "d) None of these"], type: "mcq", answer: [0] },
-        { id: 57, question: "Nader traders (ND) keeps analyzed petty cash book using imprest system. The imprest amount is 15,000...\nPetty cash balance as on 31 December 2021 before replenishment would be?", options: ["a) Rs 5,750", "b) Rs 2,050", "c) Rs 5,050", "d) Rs 9,950"], type: "mcq", answer: [0] },
-        { id: 58, question: "Asim traders (AD) keeps analyzed petty cash book using imprest system. The imprest amount is 20,000...\nPetty cash balance as on 31 December 2021 before replenishment would be?", options: ["a) Rs 5,750", "b) Rs 2,050", "c) Rs 5,050", "d) Rs 10,050"], type: "mcq", answer: [3] },
-        { id: 59, question: "Any transaction which cannot be recorded in any other book of prime entry is recorded in?", options: ["a) Cash book", "b) Petty cash book", "c) General journal", "d) Day books"], type: "mcq", answer: [2] },
-        { id: 60, question: "The capital of a business is 100,000 and the liabilities are 40,000. What are the total assets?", options: ["a) 40,000", "b) 60,000", "c) 100,000", "d) 140,000"], type: "mcq", answer: [3] },
-        { id: 61, question: "5 Used cars were sold by a Garments business and the amount has been received in cash. The entry will be recorded in", options: ["a) Sales day book", "b) General Journal", "c) Purchase Day book", "d) Cash book"], type: "mcq", answer: [3] },
-        { id: 62, question: "Sales Account is found in", options: ["a) Sales day book", "b) Sales Ledger", "c) General Ledger", "d) General Journal"], type: "mcq", answer: [2] },
-        { id: 63, question: "Which of the following is not a book of prime entry?", options: ["a) Sales day book", "b) Purchase return day book", "c) General Journal", "d) General ledger"], type: "mcq", answer: [3] },
-        { id: 64, question: "Which of the following is correct?\n(I) General journal is a book of prime entry for all transactions.\n(II) Sales day book is a book of prime entry for credit notes issued to customers.", options: ["a) Only I", "b) Only II", "c) Both are correct", "d) Both incorrect"], type: "mcq", answer: [3] },
-        { id: 65, question: "Which of the following is correct?\n(I) Goods dispatch note is sent by the business along with the goods\n(II) An item should be requisitioned first if not lying in the stock.", options: ["a) Only I", "b) Only II", "c) Both are correct", "d) Both incorrect"], type: "mcq", answer: [2] },
-        { id: 66, question: "Which of the following documents serves as a notice to the customer to inform them that the goods have been dispatched?", options: ["a) Quotation", "b) Goods dispatch note", "c) Sales order", "d) Delivery note"], type: "mcq", answer: [1] },
-        { id: 67, question: "Which of the following is correct?\n(I) Sales day book total balance is recorded in general Ledger\n(II) Sales day book individual balance is recorded in sales ledger", options: ["a) Only I", "b) Only II", "c) Both are correct", "d) Both incorrect"], type: "mcq", answer: [2] },
-        { id: 68, question: "Which of the following statements are correct?\n(I) Sales account is part of sales ledger\n(II) Total of purchase return day book is posted to the debit side of return outward account.", options: ["a) Only (I) is correct", "b) None is correct", "c) Both are correct", "d) Only (II) is correct"], type: "mcq", answer: [3] },
-        { id: 69, question: "Which of the following statements are correct?\n(I) Sales account is part of sales ledger\n(II) Total of sales day book is posted to the debit side of trade receivable account.", options: ["a) Only (I) is correct", "b) None is correct", "c) Both are correct", "d) Only (II) is correct"], type: "mcq", answer: [1] },
-        { id: 70, question: "Which of the following statement is correct?\n(I) Debit notes issued are initially recorded in purchase day book.\n(II) Sales invoices are recorded in sales day book.", options: ["a) Only 1", "b) Only 2", "c) Both are correct", "d) None is correct"], type: "mcq", answer: [1] },
-        { id: 71, question: "Which of the following statement is correct?\n(I) Credit notes issued to customers is the source document for sales day book.\n(II) Cheques and counterfoils are the source documents for cashbook.", options: ["a) Both are correct", "b) None is correct", "c) Only 1", "d) Only 2"], type: "mcq", answer: [3] },
-        { id: 72, question: "In which Books of Prime Entry does Credit note received worth Rs. 800,000 would be recorded?", options: ["a) Sales day book", "b) Purchase day book", "c) Return outward Journal", "d) Return inward journal"], type: "mcq", answer: [2] },
-        { id: 73, question: "Maria Enterprises (ME) sold goods of Rs. 10,000 to Zahra Traders (ZT) on 8th August 2021 to be paid on 31st August 2021. However, if ZT pays within 10 days, it will be entitled to 4% cash discount and will have to pay only Rs. 9,600.\n\nHow the above transactions will be treated in the books of ME on 8th August and on the date of payment if ME expected that ZT will not pay within 10 days and ZT actually paid on 31st August.", type: "text", answer: "Record full 10,000" },
-        { id: 74, question: "Payables and purchases are recorded at their cost value if they avail cash discount, this is based on concept", options: ["a) Accrual", "b) Prudence", "c) Reliability", "d) Consistency"], type: "mcq", answer: [2] },
-        { id: 75, question: "Books of Prime Entry in Which", options: ["a) Debit And Credit Rules Not Follow", "b) In which Memorandum Legers Accounts", "c) Subsidiary Legers Accounts", "d) Entry Through a Source Document"], type: "mcq", answer: [3] },
-        { id: 76, question: "Which one of the following is not a source document?", options: ["a) Sale invoice", "b) Purchase invoice", "c) Ledger", "d) Bank statement"], type: "mcq", answer: [2] },
-        { id: 77, question: "General ledger is a source document?", options: ["a) True", "b) False"], type: "mcq", answer: [1] },
-        { id: 78, question: "Credit note is a source document?", options: ["a) True", "b) False"], type: "mcq", answer: [0] },
-        { id: 79, question: "Which of the following is a source document that would be entered into the accounting system?", options: ["a) Purchase order", "b) Debit note", "c) Sales order", "d) Credit note"], type: "mcq", answer: [3] },
-        { id: 80, question: "What is the source document of sales day book and cashbook?", type: "text", answer: "Sales invoices issued to customers" },
-        { id: 81, question: "What is the source document of cashbook?", type: "text", answer: "cheques counterfoils bank statements" }
-    ]
-};
+/* =========================================================
+   CHAPTER 2 MCQS
+   Add/replace questions here whenever required.
+========================================================= */
 
-let currentChapter = 1;
-let currentQuestionIdx = 0;
-let userAnswers = {};
+const mcqs = [
 
-function loadChapter(chapNumber) {
-    currentChapter = chapNumber;
-    currentQuestionIdx = 0;
-    userAnswers = {};
+{
+    q:"Which of the following is the basic purpose of accounting?",
+    options:[
+        "To record, classify and summarize financial transactions",
+        "To increase sales only",
+        "To reduce employees",
+        "To prepare advertisements"
+    ],
+    answer:0,
+    explanation:"Accounting provides systematic recording, classification and summarization of financial transactions."
+},
 
-    // Highlight active chapter button
-    const buttons = document.querySelectorAll('.chapter-btn');
-    buttons.forEach((btn, index) => {
-        if (index + 1 === chapNumber) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
+{
+    q:"Which of the following is an asset?",
+    options:[
+        "Capital",
+        "Cash",
+        "Sales",
+        "Expense"
+    ],
+    answer:1,
+    explanation:"Cash is a current asset because it represents an economic resource controlled by the business."
+},
+
+{
+    q:"Which of the following is a liability?",
+    options:[
+        "Cash",
+        "Furniture",
+        "Creditors",
+        "Drawings"
+    ],
+    answer:2,
+    explanation:"Creditors represent amounts payable by the business and therefore are liabilities."
+},
+
+{
+    q:"Capital represents:",
+    options:[
+        "Owner's interest in the business",
+        "Amount payable to suppliers",
+        "Business expense",
+        "Business income"
+    ],
+    answer:0,
+    explanation:"Capital represents the owner's equity or interest in the business."
+},
+
+{
+    q:"The accounting equation is:",
+    options:[
+        "Assets = Liabilities + Capital",
+        "Assets = Capital - Liabilities",
+        "Capital = Assets + Liabilities",
+        "Liabilities = Assets + Capital"
+    ],
+    answer:0,
+    explanation:"The fundamental accounting equation is Assets = Liabilities + Capital."
+},
+
+{
+    q:"If assets are Rs. 100,000 and liabilities are Rs. 40,000, capital will be:",
+    options:[
+        "Rs. 40,000",
+        "Rs. 60,000",
+        "Rs. 100,000",
+        "Rs. 140,000"
+    ],
+    answer:1,
+    explanation:"Capital = Assets − Liabilities = 100,000 − 40,000 = Rs. 60,000."
+},
+
+{
+    q:"Which transaction increases both assets and liabilities?",
+    options:[
+        "Purchase of goods for cash",
+        "Purchase of furniture on credit",
+        "Payment to creditor",
+        "Withdrawal of cash by owner"
+    ],
+    answer:1,
+    explanation:"Credit purchase increases an asset and also creates a liability."
+},
+
+{
+    q:"Which transaction decreases both assets and liabilities?",
+    options:[
+        "Credit purchase",
+        "Payment to creditor",
+        "Cash sales",
+        "Capital introduced"
+    ],
+    answer:1,
+    explanation:"Payment to a creditor reduces cash and also reduces the creditor liability."
+},
+
+{
+    q:"Drawings are:",
+    options:[
+        "Money invested by owner",
+        "Goods or cash withdrawn by owner for personal use",
+        "Business income",
+        "Business liability"
+    ],
+    answer:1,
+    explanation:"Drawings are withdrawals made by the owner for personal purposes."
+},
+
+{
+    q:"Drawings reduce:",
+    options:[
+        "Assets only",
+        "Liabilities only",
+        "Owner's capital",
+        "Sales"
+    ],
+    answer:2,
+    explanation:"Drawings reduce the owner's equity in the business."
+},
+
+{
+    q:"Revenue is generally recognized when:",
+    options:[
+        "Economic benefits are earned",
+        "Owner withdraws cash",
+        "A liability is paid",
+        "Capital is withdrawn"
+    ],
+    answer:0,
+    explanation:"Revenue represents income earned from ordinary business activities."
+},
+
+{
+    q:"An expense normally causes:",
+    options:[
+        "Increase in profit",
+        "Decrease in profit",
+        "Increase in capital",
+        "Increase in liabilities only"
+    ],
+    answer:1,
+    explanation:"Expenses reduce profit and therefore generally reduce owner's equity."
+},
+
+{
+    q:"Which one is a current asset?",
+    options:[
+        "Building",
+        "Machinery",
+        "Inventory",
+        "Long-term loan"
+    ],
+    answer:2,
+    explanation:"Inventory is normally expected to be sold or used in the ordinary operating cycle."
+},
+
+{
+    q:"Which one is a non-current asset?",
+    options:[
+        "Cash",
+        "Trade receivables",
+        "Inventory",
+        "Building"
+    ],
+    answer:3,
+    explanation:"A building is normally held for long-term use and is classified as a non-current asset."
+},
+
+{
+    q:"Trade receivables arise mainly from:",
+    options:[
+        "Cash purchases",
+        "Credit sales",
+        "Cash withdrawals",
+        "Capital introduction"
+    ],
+    answer:1,
+    explanation:"Trade receivables are amounts due from customers as a result of credit sales."
+},
+
+{
+    q:"Trade payables arise mainly from:",
+    options:[
+        "Credit purchases",
+        "Cash sales",
+        "Drawings",
+        "Capital introduced"
+    ],
+    answer:0,
+    explanation:"Trade payables are amounts owed to suppliers for goods or services purchased on credit."
+},
+
+{
+    q:"Which account normally has a debit balance?",
+    options:[
+        "Capital",
+        "Sales",
+        "Cash",
+        "Creditors"
+    ],
+    answer:2,
+    explanation:"Cash is an asset and asset accounts normally have debit balances."
+},
+
+{
+    q:"Which account normally has a credit balance?",
+    options:[
+        "Cash",
+        "Purchases",
+        "Capital",
+        "Expenses"
+    ],
+    answer:2,
+    explanation:"Capital is an equity account and normally carries a credit balance."
+},
+
+{
+    q:"An increase in an asset is normally recorded on the:",
+    options:[
+        "Credit side",
+        "Debit side",
+        "Both sides",
+        "Neither side"
+    ],
+    answer:1,
+    explanation:"Assets increase on the debit side."
+},
+
+{
+    q:"An increase in a liability is normally recorded on the:",
+    options:[
+        "Debit side",
+        "Credit side",
+        "Both sides",
+        "Neither side"
+    ],
+    answer:1,
+    explanation:"Liabilities increase on the credit side."
+},
+
+{
+    q:"An increase in owner's capital is recorded on the:",
+    options:[
+        "Debit side",
+        "Credit side",
+        "Both sides",
+        "Neither side"
+    ],
+    answer:1,
+    explanation:"Capital is equity and increases are credited."
+},
+
+{
+    q:"An increase in expense is recorded on the:",
+    options:[
+        "Debit side",
+        "Credit side",
+        "Both sides",
+        "Neither side"
+    ],
+    answer:0,
+    explanation:"Expenses normally have debit balances and increases are debited."
+},
+
+{
+    q:"An increase in revenue is recorded on the:",
+    options:[
+        "Debit side",
+        "Credit side",
+        "Both sides",
+        "Neither side"
+    ],
+    answer:1,
+    explanation:"Revenue normally has a credit balance and increases are credited."
+},
+
+{
+    q:"Which of the following is a personal account?",
+    options:[
+        "Cash account",
+        "Machinery account",
+        "Ali account",
+        "Rent account"
+    ],
+    answer:2,
+    explanation:"An account relating to a person or entity is traditionally classified as a personal account."
+},
+
+{
+    q:"Which of the following is a real account?",
+    options:[
+        "Cash account",
+        "Ali account",
+        "Rent account",
+        "Sales account"
+    ],
+    answer:0,
+    explanation:"Cash is traditionally classified as a real account."
+},
+
+{
+    q:"Which of the following is a nominal account?",
+    options:[
+        "Building",
+        "Cash",
+        "Rent expense",
+        "Debtor"
+    ],
+    answer:2,
+    explanation:"Expenses and incomes are traditionally classified as nominal accounts."
+},
+
+{
+    q:"The journal is also known as:",
+    options:[
+        "Book of final entry",
+        "Book of original entry",
+        "Ledger",
+        "Trial balance"
+    ],
+    answer:1,
+    explanation:"Transactions are initially recorded in the journal, making it the book of original entry."
+},
+
+{
+    q:"The ledger is known as:",
+    options:[
+        "Book of original entry",
+        "Principal book of accounts",
+        "Cash memo",
+        "Invoice"
+    ],
+    answer:1,
+    explanation:"The ledger contains individual accounts and is the principal book of accounts."
+},
+
+{
+    q:"A trial balance is prepared mainly to:",
+    options:[
+        "Calculate sales",
+        "Check arithmetical accuracy of ledger postings",
+        "Record transactions",
+        "Prepare invoices"
+    ],
+    answer:1,
+    explanation:"A trial balance checks whether total debit balances equal total credit balances."
+},
+
+{
+    q:"If the debit total of a trial balance is equal to the credit total, it means:",
+    options:[
+        "All errors are impossible",
+        "There may still be errors",
+        "There is definitely fraud",
+        "Profit must be zero"
+    ],
+    answer:1,
+    explanation:"Agreement of the trial balance does not guarantee that every type of accounting error is absent."
+},
+
+{
+    q:"A transaction is first recorded in the:",
+    options:[
+        "Ledger",
+        "Journal",
+        "Balance sheet",
+        "Income statement"
+    ],
+    answer:1,
+    explanation:"Transactions are initially recorded in the journal before being posted to the ledger."
+},
+
+{
+    q:"The document issued by a seller for a credit sale is generally called:",
+    options:[
+        "Invoice",
+        "Receipt",
+        "Cheque",
+        "Debit card"
+    ],
+    answer:0,
+    explanation:"An invoice provides details of goods or services sold and the amount payable."
+},
+
+{
+    q:"A receipt is evidence of:",
+    options:[
+        "Credit purchase only",
+        "Money received",
+        "Capital expenditure only",
+        "Depreciation"
+    ],
+    answer:1,
+    explanation:"A receipt acknowledges that money has been received."
+},
+
+{
+    q:"A cheque is primarily used as an instrument for:",
+    options:[
+        "Bank payment",
+        "Recording depreciation",
+        "Calculating profit",
+        "Preparing trial balance"
+    ],
+    answer:0,
+    explanation:"A cheque is an instrument used to instruct a bank to make a payment."
+},
+
+{
+    q:"Purchases account generally records:",
+    options:[
+        "All assets purchased",
+        "Goods purchased for resale",
+        "Furniture purchased",
+        "Motor vehicle purchased"
+    ],
+    answer:1,
+    explanation:"The purchases account generally records goods bought for resale in the ordinary course of business."
+},
+
+{
+    q:"Sales account generally records:",
+    options:[
+        "Sale of fixed assets",
+        "Goods sold in the ordinary course of business",
+        "Sale of owner's property",
+        "Sale of shares only"
+    ],
+    answer:1,
+    explanation:"The sales account records revenue from goods sold as part of ordinary business activities."
+},
+
+{
+    q:"Gross profit is calculated as:",
+    options:[
+        "Sales − Cost of sales",
+        "Sales + Expenses",
+        "Assets − Liabilities",
+        "Capital − Drawings"
+    ],
+    answer:0,
+    explanation:"Gross profit equals revenue from sales less the cost of goods sold."
+},
+
+{
+    q:"If sales are Rs. 200,000 and cost of sales is Rs. 120,000, gross profit is:",
+    options:[
+        "Rs. 80,000",
+        "Rs. 120,000",
+        "Rs. 200,000",
+        "Rs. 320,000"
+    ],
+    answer:0,
+    explanation:"Gross profit = 200,000 − 120,000 = Rs. 80,000."
+},
+
+{
+    q:"Net profit is generally calculated after deducting:",
+    options:[
+        "Operating expenses",
+        "Capital introduced",
+        "Owner's drawings",
+        "Trade receivables"
+    ],
+    answer:0,
+    explanation:"Net profit is determined after deducting relevant operating and other expenses from gross profit/income."
+},
+
+{
+    q:"Which of the following is an operating expense?",
+    options:[
+        "Rent",
+        "Capital introduced",
+        "Trade receivable",
+        "Owner's drawings"
+    ],
+    answer:0,
+    explanation:"Rent incurred for business operations is an operating expense."
+},
+
+{
+    q:"The balance sheet primarily shows:",
+    options:[
+        "Financial position",
+        "Only cash transactions",
+        "Only sales",
+        "Only expenses"
+    ],
+    answer:0,
+    explanation:"The statement of financial position reports assets, liabilities and equity at a particular date."
+},
+
+{
+    q:"The statement of profit or loss primarily reports:",
+    options:[
+        "Financial performance",
+        "Only assets",
+        "Only liabilities",
+        "Owner's personal property"
+    ],
+    answer:0,
+    explanation:"The statement of profit or loss reports income and expenses and determines financial performance."
+},
+
+{
+    q:"Which equation must remain balanced after every transaction?",
+    options:[
+        "Sales = Purchases",
+        "Assets = Liabilities + Equity",
+        "Cash = Capital",
+        "Profit = Assets"
+    ],
+    answer:1,
+    explanation:"Every transaction maintains the fundamental accounting equation."
+},
+
+{
+    q:"If the owner introduces cash into the business, the effect is:",
+    options:[
+        "Assets increase and capital increases",
+        "Assets decrease and capital decreases",
+        "Liabilities increase only",
+        "Expenses increase"
+    ],
+    answer:0,
+    explanation:"Cash increases the business assets while the owner's capital also increases."
+},
+
+{
+    q:"When goods are purchased for cash, the effect is:",
+    options:[
+        "Total assets increase",
+        "One asset increases and another asset decreases",
+        "Liabilities increase",
+        "Capital increases"
+    ],
+    answer:1,
+    explanation:"Inventory increases while cash decreases, so the composition of assets changes."
+},
+
+{
+    q:"When goods are sold for cash, the cash balance:",
+    options:[
+        "Normally increases",
+        "Normally decreases",
+        "Does not change",
+        "Becomes a liability"
+    ],
+    answer:0,
+    explanation:"Cash sales result in cash being received by the business."
+},
+
+{
+    q:"Which accounting principle requires transactions to be recorded separately from the owner's personal transactions?",
+    options:[
+        "Business entity concept",
+        "Going concern concept",
+        "Matching concept",
+        "Consistency concept"
+    ],
+    answer:0,
+    explanation:"The business entity concept treats the business as separate from its owner for accounting purposes."
+},
+
+{
+    q:"The going concern concept assumes that:",
+    options:[
+        "The business will continue operating",
+        "The business will close immediately",
+        "The owner will withdraw all capital",
+        "No transactions will occur"
+    ],
+    answer:0,
+    explanation:"Going concern assumes the entity will continue its operations for the foreseeable future."
+},
+
+{
+    q:"The matching concept relates expenses to:",
+    options:[
+        "The period in which related revenue is recognized",
+        "Owner's drawings",
+        "Bank balance only",
+        "Capital introduced"
+    ],
+    answer:0,
+    explanation:"The matching principle associates expenses with the revenues they help generate in the relevant period."
+},
+
+{
+    q:"The consistency concept means:",
+    options:[
+        "Accounting policies should generally be applied consistently",
+        "No transaction should be recorded",
+        "All assets must be cash",
+        "Profit must always increase"
+    ],
+    answer:0,
+    explanation:"Consistency supports meaningful comparison by applying accounting methods consistently from period to period."
+},
+
+{
+    q:"Which financial statement normally reports assets and liabilities at a specific date?",
+    options:[
+        "Statement of financial position",
+        "Statement of profit or loss",
+        "Cash book",
+        "Journal"
+    ],
+    answer:0,
+    explanation:"The statement of financial position presents assets, liabilities and equity at a particular reporting date."
+}
+
+];
+
+
+/* =========================================================
+   APPLICATION STATE
+========================================================= */
+
+let answered = JSON.parse(localStorage.getItem("caAnswered") || "{}");
+
+let correctAnswers =
+    JSON.parse(localStorage.getItem("caCorrect") || "{}");
+
+let wrongAnswers =
+    JSON.parse(localStorage.getItem("caWrong") || "{}");
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    document.getElementById("totalCount").textContent = mcqs.length;
+
+    renderMCQs();
+
+    updateStats();
+
+});
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+function toggleMenu(){
+
+    document.getElementById("nav").classList.toggle("show");
+
+}
+
+
+/* =========================================================
+   RENDER MCQS
+========================================================= */
+
+function renderMCQs(){
+
+    const container =
+        document.getElementById("mcqContainer");
+
+    const search =
+        document.getElementById("search").value.toLowerCase();
+
+    const filter =
+        document.getElementById("filter").value;
+
+    container.innerHTML = "";
+
+    let shown = 0;
+
+    mcqs.forEach(function(item,index){
+
+        const text =
+            (item.q + " " + item.options.join(" "))
+            .toLowerCase();
+
+        if(search && !text.includes(search)){
+            return;
         }
-    });
 
-    document.getElementById('chapter-title').innerText = chapNumber === 2 ? "Chapter 2: Books of Prime Entry" : `Chapter ${chapNumber}`;
-    document.getElementById('exam-interface').style.display = 'block';
-    document.getElementById('results-interface').style.display = 'none';
-
-    renderQuestion();
-}
-
-function renderQuestion() {
-    const chapList = examData[currentChapter];
-    const q = chapList[currentQuestionIdx];
-
-    document.getElementById('question-counter').innerText = `Question ${currentQuestionIdx + 1} of ${chapList.length}`;
-    document.getElementById('question-text').innerText = `${q.id}) ${q.question}`;
-
-    const optionsContainer = document.getElementById('options-container');
-    optionsContainer.innerHTML = '';
-
-    // Handle single/multiple choice vs short answer
-    if (q.type === 'mcq' || q.type === 'checkbox') {
-        const list = document.createElement('ul');
-        list.className = 'options-list';
-
-        q.options.forEach((opt, idx) => {
-            const li = document.createElement('li');
-            li.className = 'option-item';
-
-            const inputType = q.type === 'checkbox' ? 'checkbox' : 'radio';
-            const isChecked = userAnswers[q.id] && userAnswers[q.id].includes(idx);
-
-            li.innerHTML = `
-                <label class="option-label">
-                    <input type="${inputType}" name="option" value="${idx}" ${isChecked ? 'checked' : ''} onchange="saveAnswer(${idx}, '${q.type}')">
-                    ${opt}
-                </label>
-            `;
-            list.appendChild(li);
-        });
-        optionsContainer.appendChild(list);
-    } else if (q.type === 'text') {
-        const val = userAnswers[q.id] || '';
-        optionsContainer.innerHTML = `
-            <input type="text" class="text-answer-input" placeholder="Type your answer..." value="${val}" oninput="saveTextAnswer(this.value)">
-        `;
-    }
-
-    // Toggle navigation buttons
-    document.getElementById('prev-btn').disabled = currentQuestionIdx === 0;
-    document.getElementById('next-btn').disabled = currentQuestionIdx === chapList.length - 1;
-}
-
-function saveAnswer(optIdx, type) {
-    const qId = examData[currentChapter][currentQuestionIdx].id;
-    if (type === 'checkbox') {
-        if (!userAnswers[qId]) userAnswers[qId] = [];
-        const pos = userAnswers[qId].indexOf(optIdx);
-        if (pos > -1) {
-            userAnswers[qId].splice(pos, 1);
-        } else {
-            userAnswers[qId].push(optIdx);
+        if(filter === "answered" && !answered[index]){
+            return;
         }
-    } else {
-        userAnswers[qId] = [optIdx];
-    }
-}
 
-function saveTextAnswer(val) {
-    const qId = examData[currentChapter][currentQuestionIdx].id;
-    userAnswers[qId] = val;
-}
+        if(filter === "unanswered" && answered[index]){
+            return;
+        }
 
-function navigate(direction) {
-    currentQuestionIdx += direction;
-    renderQuestion();
-}
+        if(filter === "correct" && !correctAnswers[index]){
+            return;
+        }
 
-function finishExam() {
-    document.getElementById('exam-interface').style.display = 'none';
-    document.getElementById('results-interface').style.display = 'block';
+        if(filter === "wrong" && !wrongAnswers[index]){
+            return;
+        }
 
-    const chapList = examData[currentChapter];
-    let score = 0;
+        shown++;
 
-    chapList.forEach(q => {
-        if (userAnswers[q.id] !== undefined) {
-            if (q.type === 'mcq' || q.type === 'checkbox') {
-                const userChoice = userAnswers[q.id].sort().toString();
-                const correctChoice = q.answer.sort().toString();
-                if (userChoice === correctChoice) score++;
-            } else if (q.type === 'text' && userAnswers[q.id].trim() !== '') {
-                score++;
+        const card =
+            document.createElement("article");
+
+        card.className = "question-card";
+
+        let optionsHTML = "";
+
+        item.options.forEach(function(option,optIndex){
+
+            let state = "";
+
+            if(answered[index]){
+
+                if(optIndex === item.answer){
+                    state = "correct";
+                }
+
+                if(
+                    wrongAnswers[index] &&
+                    optIndex === wrongAnswers[index].selected
+                ){
+                    state = "wrong";
+                }
+
             }
-        }
+
+            optionsHTML += `
+                <button
+                    class="option ${state} ${answered[index] ? "disabled" : ""}"
+                    onclick="answerMCQ(${index},${optIndex})"
+                >
+                    <strong>${String.fromCharCode(65 + optIndex)}.</strong>
+                    ${escapeHTML(option)}
+                </button>
+            `;
+
+        });
+
+        card.innerHTML = `
+
+            <div class="q-top">
+
+                <span class="q-number">
+                    MCQ ${index + 1}
+                </span>
+
+                <span class="badge">
+                    CHAPTER 2
+                </span>
+
+            </div>
+
+            <div class="question">
+                ${escapeHTML(item.q)}
+            </div>
+
+            <div class="options">
+                ${optionsHTML}
+            </div>
+
+            <div
+                class="answer ${answered[index] ? "show" : ""}"
+            >
+                <strong>
+                    Correct Answer:
+                </strong>
+                ${String.fromCharCode(65 + item.answer)}.
+                ${escapeHTML(item.options[item.answer])}
+
+                <br><br>
+
+                <strong>Explanation:</strong>
+                ${escapeHTML(item.explanation)}
+            </div>
+        `;
+
+        container.appendChild(card);
+
     });
 
-    document.getElementById('score-text').innerHTML = `You completed Chapter ${currentChapter}!<br>Total Score: <b>${score} / ${chapList.length}</b>`;
+    if(shown === 0){
+
+        container.innerHTML = `
+            <div class="question-card" style="text-align:center">
+                <h3>No MCQs found 🔍</h3>
+                <p style="color:#6b7280">
+                    Try another search or filter.
+                </p>
+            </div>
+        `;
+
+    }
+
 }
 
-function restartExam() {
-    loadChapter(currentChapter);
+
+/* =========================================================
+   ANSWER MCQ
+========================================================= */
+
+function answerMCQ(index,selected){
+
+    if(answered[index]){
+        return;
+    }
+
+    answered[index] = true;
+
+    if(selected === mcqs[index].answer){
+
+        correctAnswers[index] = true;
+
+    }else{
+
+        wrongAnswers[index] = {
+            selected:selected
+        };
+
+    }
+
+    localStorage.setItem(
+        "caAnswered",
+        JSON.stringify(answered)
+    );
+
+    localStorage.setItem(
+        "caCorrect",
+        JSON.stringify(correctAnswers)
+    );
+
+    localStorage.setItem(
+        "caWrong",
+        JSON.stringify(wrongAnswers)
+    );
+
+    renderMCQs();
+
+    updateStats();
+
 }
 
-// Initializing display
-loadChapter(1);
+
+/* =========================================================
+   UPDATE STATISTICS
+========================================================= */
+
+function updateStats(){
+
+    const answeredTotal =
+        Object.keys(answered).length;
+
+    const correctTotal =
+        Object.keys(correctAnswers).length;
+
+    let accuracy = 0;
+
+    if(answeredTotal > 0){
+
+        accuracy =
+            Math.round(
+                (correctTotal / answeredTotal) * 100
+            );
+
+    }
+
+    document.getElementById("answeredCount")
+        .textContent = answeredTotal;
+
+    document.getElementById("correctCount")
+        .textContent = correctTotal;
+
+    document.getElementById("percentage")
+        .textContent = accuracy + "%";
+
+}
+
+
+/* =========================================================
+   RESET PROGRESS
+========================================================= */
+
+function resetProgress(){
+
+    const confirmReset =
+        confirm(
+            "Are you sure you want to reset all Chapter 2 progress?"
+        );
+
+    if(!confirmReset){
+        return;
+    }
+
+    answered = {};
+    correctAnswers = {};
+    wrongAnswers = {};
+
+    localStorage.removeItem("caAnswered");
+    localStorage.removeItem("caCorrect");
+    localStorage.removeItem("caWrong");
+
+    renderMCQs();
+    updateStats();
+
+}
+
+
+/* =========================================================
+   QUIZ MODE
+========================================================= */
+
+function startQuiz(){
+
+    document.getElementById("home").style.display = "none";
+
+    document.getElementById("quizMode")
+        .classList.add("active");
+
+    quizIndex = 0;
+    quizScore = 0;
+    quizAnswered = false;
+
+    document.getElementById("result")
+        .classList.remove("show");
+
+    document.getElementById("quizQuestion")
+        .style.display = "block";
+
+    document.getElementById("quizOptions")
+        .style.display = "block";
+
+    document.querySelector(".quiz-actions")
+        .style.display = "flex";
+
+    loadQuizQuestion();
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================================
+   LOAD QUIZ QUESTION
+========================================================= */
+
+function loadQuizQuestion(){
+
+    if(quizIndex >= mcqs.length){
+
+        finishQuiz();
+        return;
+
+    }
+
+    quizAnswered = false;
+
+    const item = mcqs[quizIndex];
+
+    document.getElementById("quizNumber")
+        .textContent =
+        "Question " + (quizIndex + 1) +
+        " / " + mcqs.length;
+
+    document.getElementById("quizScore")
+        .textContent =
+        "Score: " + quizScore;
+
+    document.getElementById("progress")
+        .style.width =
+        ((quizIndex / mcqs.length) * 100) + "%";
+
+    document.getElementById("quizQuestion")
+        .textContent = item.q;
+
+    const options =
+        document.getElementById("quizOptions");
+
+    options.innerHTML = "";
+
+    item.options.forEach(function(option,index){
+
+        const button =
+            document.createElement("button");
+
+        button.className = "quiz-option";
+
+        button.textContent =
+            String.fromCharCode(65 + index) +
+            ". " +
+            option;
+
+        button.onclick =
+            function(){
+                selectQuizAnswer(index);
+            };
+
+        options.appendChild(button);
+
+    });
+
+    document.getElementById("nextBtn")
+        .textContent =
+        quizIndex === mcqs.length - 1
+        ? "Finish"
+        : "Next →";
+
+}
+
+
+/* =========================================================
+   SELECT QUIZ ANSWER
+========================================================= */
+
+function selectQuizAnswer(selected){
+
+    if(quizAnswered){
+        return;
+    }
+
+    quizAnswered = true;
+
+    const item = mcqs[quizIndex];
+
+    const buttons =
+        document.querySelectorAll(".quiz-option");
+
+    buttons.forEach(function(button,index){
+
+        button.disabled = true;
+
+        if(index === item.answer){
+
+            button.classList.add("correct");
+
+        }
+
+        if(
+            index === selected &&
+            selected !== item.answer
+        ){
+
+            button.classList.add("wrong");
+
+        }
+
+    });
+
+    if(selected === item.answer){
+
+        quizScore++;
+
+    }
+
+    document.getElementById("quizScore")
+        .textContent =
+        "Score: " + quizScore;
+
+}
+
+
+/* =========================================================
+   NEXT QUESTION
+========================================================= */
+
+function nextQuestion(){
+
+    if(!quizAnswered){
+
+        alert("Please select an answer first.");
+
+        return;
+
+    }
+
+    quizIndex++;
+
+    loadQuizQuestion();
+
+}
+
+
+/* =========================================================
+   FINISH QUIZ
+========================================================= */
+
+function finishQuiz(){
+
+    document.getElementById("quizQuestion")
+        .style.display = "none";
+
+    document.getElementById("quizOptions")
+        .style.display = "none";
+
+    document.querySelector(".quiz-actions")
+        .style.display = "none";
+
+    document.getElementById("progress")
+        .style.width = "100%";
+
+    const percent =
+        Math.round(
+            (quizScore / mcqs.length) * 100
+        );
+
+    document.getElementById("finalScore")
+        .textContent =
+        percent + "%";
+
+    document.getElementById("resultText")
+        .textContent =
+        "You scored " +
+        quizScore +
+        " out of " +
+        mcqs.length +
+        " questions.";
+
+    document.getElementById("result")
+        .classList.add("show");
+
+}
+
+
+/* =========================================================
+   SHOW HOME
+========================================================= */
+
+function showHome(){
+
+    document.getElementById("quizMode")
+        .classList.remove("active");
+
+    document.getElementById("home")
+        .style.display = "block";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+function openAbout(){
+
+    document.getElementById("aboutModal")
+        .classList.add("show");
+
+}
+
+function closeAbout(){
+
+    document.getElementById("aboutModal")
+        .classList.remove("show");
+
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+function toggleDark(){
+
+    document.body.classList.toggle("dark");
+
+    const dark =
+        document.body.classList.contains("dark");
+
+    localStorage.setItem(
+        "caDarkMode",
+        dark ? "1" : "0"
+    );
+
+}
+
+
+/* =========================================================
+   LOAD DARK MODE
+========================================================= */
+
+if(localStorage.getItem("caDarkMode") === "1"){
+
+    document.body.classList.add("dark");
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(value){
+
+    return String(value)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================================
+   CLOSE MODAL WHEN CLICKING OUTSIDE
+========================================================= */
+
+document.getElementById("aboutModal")
+    .addEventListener("click",function(event){
+
+        if(event.target === this){
+
+            closeAbout();
+
+        }
+
+    });
+
+
+/* =========================================================
+   KEYBOARD SHORTCUTS
+========================================================= */
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key === "Escape"){
+
+        closeAbout();
+
+    }
+
+    if(
+        event.ctrlKey &&
+        event.key.toLowerCase() === "k"
+    ){
+
+        event.preventDefault();
+
+        document.getElementById("search").focus();
+
+    }
+
+});
+
+
+/* =========================================================
+   SERVICE WORKER
+   Keeps the app ready for PWA conversion.
+========================================================= */
+
+if("serviceWorker" in navigator){
+
+    window.addEventListener("load",function(){
+
+        /*
+        Service worker registration can be added later
+        when the project is deployed with HTTPS.
+        */
+
+    });
+
+}
+
 </script>
 
 </body>
-</html>
+    </html>
